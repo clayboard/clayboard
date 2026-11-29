@@ -26,7 +26,7 @@ nothing; see [the FAQ](FAQ.md) for exactly what the AI tools send.
 In a terminal:
 
 ```
-claude plugin marketplace add DeanPatterson1/clayboard
+claude plugin marketplace add clayboard/clayboard
 ```
 
 ```
@@ -103,8 +103,8 @@ Clayboard is an independent project and is not made by or endorsed by Anthropic.
 Everything. Runs, pictures, logs and scores live in `.clayboard` in your user folder. No command uploads
 anything. If you want to share a result, `export` writes a zip with your user name, home folder and PC name
 removed, without the exam photos and without the judges' comments. Sending it is your own step.
-To put it on the public [results board](https://deanpatterson1.github.io/clayboard-results/), open a pull
-request that adds the zip to `runs/` in [clayboard-results](https://github.com/DeanPatterson1/clayboard-results).
+To put it on the public [results board](https://clayboard.github.io/clayboard-results/), open a pull
+request that adds the zip to `runs/` in [clayboard-results](https://github.com/clayboard/clayboard-results).
 
 ## Honest limits
 
