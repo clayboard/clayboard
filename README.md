@@ -6,7 +6,8 @@ It gives an AI a few product photos and the part's real sizes, lets it build the
 has blind judges grade the result against photos the builder never saw. You get a score out of 10 per part and a
 page that shows every run.
 
-It runs on your own PC and your own Claude subscription. It is free. Nothing is uploaded.
+It runs on your own PC and your own Claude subscription. It is free. Clayboard itself has no telemetry and uploads
+nothing; see [the FAQ](FAQ.md) for exactly what the AI tools send.
 
 > First public version. Windows only.
 
