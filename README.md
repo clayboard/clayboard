@@ -1,15 +1,23 @@
-# Clayboard
+# Clayboard: an open benchmark for AI 3D modeling in Blender
 
-A test for one question: **how well can an AI build a real 3D part from photos?**
+A test for one question: **how well can an AI build a real 3D part from pictures and exact sizes?**
 
-It gives an AI a few product photos and the part's real sizes, lets it build the part in Blender on your PC, then
-has blind judges grade the result against photos the builder never saw. You get a score out of 10 per part and a
+Clayboard is a free, open-source Claude Code plugin. It gives an AI coding agent (Claude Code, or OpenAI's
+Codex if you choose) a few reference pictures and the part's real sizes in millimetres, lets it build the part
+in Blender on your PC, then has blind AI judges grade the result against views the builder never saw. You get a score out of 10 per part and a
 page that shows every run.
 
 It runs on your own PC and your own Claude subscription. It is free. Clayboard itself has no telemetry and uploads
 nothing; see [the FAQ](FAQ.md) for exactly what the AI tools send.
 
 > First public version. Windows only.
+
+```
+claude plugin marketplace add clayboard/clayboard
+claude plugin install clayboard@clayboard
+```
+
+Then in Claude Code: `/clayboard:doctor`, `/clayboard:run`, `/clayboard:grade`. Details below.
 
 ## What you need
 
