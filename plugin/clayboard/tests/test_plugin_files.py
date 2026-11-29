@@ -82,7 +82,7 @@ def test_the_skill_names_every_cli_command():
 def test_readme_and_licence():
     readme = (OPEN / "README.md").read_text(encoding="utf-8")
     for needed in ("claude plugin marketplace add", "claude plugin install clayboard@clayboard",
-                   "/clayboard:doctor", "Windows", "Nothing is uploaded", "Apache"):
+                   "/clayboard:doctor", "Windows", "has no telemetry", "Apache"):
         assert needed in readme, needed
     licence = (OPEN / "LICENSE").read_text(encoding="utf-8")
     for needed in ("Apache License", "Version 2.0, January 2004",

@@ -194,7 +194,7 @@ def test_prompt_points_to_bench_method_not_the_skill():
 
 def test_bench_method_has_no_repo_pointers():
     m = (harness.TOOL_DIR / "prompts" / "method.md").read_text(encoding="utf-8").lower()
-    for bad in ("parts-v2", ".tmp", "images or models", "tools/", "memcap", "docs/", "modvision"):
+    for bad in ("parts-v2", ".tmp", "images or models", "tools/", "memcap", "docs/", "mod" + "vision"):
         assert bad not in m, bad
     assert "<scripts>" in m
 

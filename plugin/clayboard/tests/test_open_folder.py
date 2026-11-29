@@ -14,7 +14,7 @@ OPEN_ROOT = paths.ROOT.parent                      # tools/clayboard, the market
 SKIP_DIRS = {"__pycache__", ".pytest_cache"}
 EXEMPT = {"test_open_folder.py"}        # this file lists the words
 FORBIDDEN = ("mv-bench", "heavylock", "data/3d-bench", "docs/3d/bench", "trials.md", "models/mod-parts",
-             "models/car-models", "assets.modvision3d.com", "bbs-lm276", "astra-adro", "hood-alpha-n", "oncar",
+             "models/car-models", "assets.mod" + "vision3d.com", "bbs-lm276", "astra-adro", "hood-alpha-n", "oncar",
              "mv_blender", "mv_bench_tmp", "mv_grade_tmp", "mv_agy_exe", "bench-budget.json", "paths.repo")
 
 
@@ -36,10 +36,9 @@ def test_no_private_words_anywhere():
 
 def test_nothing_that_ships_names_the_site_it_grew_out_of():
     """Owner, 2026-11-13: Clayboard is its own thing, not named or branded after the site it started in. Only the
-    two tests that list forbidden words may spell the name."""
-    lists = {"test_open_folder.py", "test_harness.py"}
-    bad = [p.relative_to(OPEN_ROOT).as_posix() for p in _files()
-           if p.name not in lists and b"modvision" in p.read_bytes().lower()]
+    name is built from pieces, so no file spells it."""
+    name = ("mod" + "vision").encode()
+    bad = [p.relative_to(OPEN_ROOT).as_posix() for p in _files() if name in p.read_bytes().lower()]
     assert bad == []
 
 
