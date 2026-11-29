@@ -1,0 +1,95 @@
+{
+  "part_id": "canard",
+  "part_type": "front bumper canard",
+  "product": "AutoTecknic dry carbon GT4 canard set for BMW G80 M3 / G82 M4 (G8X): ONE piece only, the lower (longer) canard of the car's left-hand pair, as fitted (the set is four pieces, an upper and a lower canard per side; the photos show all four, the two sides as mirror images)",
+  "sizes_mm": {
+    "x": 85,
+    "y": 180,
+    "z": 160
+  },
+  "sizes_source": "AutoTecknic lists no dimensions; estimated from the photos: the head-on photo of the fitted car scaled by BMW's published G82 M4 body width 1887 mm (the lower left canard spans about 180 mm across and 160 mm up, about 240 mm along the blade) and the flat-lay plan view for the blade chord (about 0.29 of the blade length, so about 70 mm, plus the folded flange: 85 mm fore-aft); treat as +-25 %",
+  "builder_photos": [
+    "photos/01.jpg",
+    "photos/02.jpg",
+    "photos/03.jpg",
+    "photos/04.jpg",
+    "photos/05.jpg",
+    "photos/06.jpg",
+    "photos/07.jpg"
+  ],
+  "heldout_photos": [
+    "photos/08.jpg",
+    "photos/09.jpg"
+  ],
+  "cameras": {
+    "photos/08.jpg": null,
+    "photos/09.jpg": null
+  },
+  "focus_points_mm": [
+    [
+      0,
+      80,
+      70
+    ],
+    [
+      20,
+      -80,
+      -70
+    ],
+    [
+      -35,
+      0,
+      0
+    ]
+  ],
+  "focus_note": "1 outboard upper end of the blade at the bumper corner; 2 inboard lower tip; 3 the folded mounting flange along the rear edge at mid-length",
+  "sources": {
+    "photos/01.jpg": {
+      "url": "https://autocouturemotoring.com/cdn/shop/files/WechatIMG346_1000x.jpg?v=1787087134",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/02.jpg": {
+      "url": "https://autocouturemotoring.com/cdn/shop/files/WechatIMG342_1000x.jpg?v=1787087133",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/03.jpg": {
+      "url": "https://cdn.shopify.com/s/files/1/0381/6895/2972/files/WechatIMG344.jpg?v=1787087133",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/04.jpg": {
+      "url": "https://autocouturemotoring.com/cdn/shop/files/WechatIMG345_1000x.jpg?v=1787087134",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/05.jpg": {
+      "url": "https://autocouturemotoring.com/cdn/shop/files/WechatIMG347_1000x.jpg?v=1787087133",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/06.jpg": {
+      "url": "https://cdn.shopify.com/s/files/1/0381/6895/2972/files/AU0I4370.jpg?v=1787087133",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/07.jpg": {
+      "url": "https://cdn.shopify.com/s/files/1/0381/6895/2972/files/IMG350.jpg?v=1787087133",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/08.jpg": {
+      "url": "https://autocouturemotoring.com/cdn/shop/files/WechatIMG348_1000x.jpg?v=1787087134",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/09.jpg": {
+      "url": "https://cdn.shopify.com/s/files/1/0381/6895/2972/files/AU0I4420.jpg?v=1787087134",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    }
+  },
+  "hashes": {
+    "photos/01.jpg": "4208a60b6d2a0048970c3629b937447efbf29d5b8714102b05e17f8456cc67d9",
+    "photos/02.jpg": "69de4bd45ab2bb9db963a8062d1e75af08f60e5232a1014867fe8eee062b142f",
+    "photos/03.jpg": "196ff4c9549427efe2e6146100a13623c97062d53056f4274aadbfa3852e70ab",
+    "photos/04.jpg": "2cbb6d034d12c8533769332d79e52271780a872d1f637e5b777958850602af11",
+    "photos/05.jpg": "5e192abb824cea55bd88e166f8c953d3517a6e8eb9f265a76a0451fe914d81a6",
+    "photos/06.jpg": "d56e1d4d1b7b64301acfb2c165aec3d7886d4e782341b1fb43c22f27a3f601c9",
+    "photos/07.jpg": "458531563c06b490dff4c0f9fba6e44272eff3f9cff45a69e841a54051291bda",
+    "photos/08.jpg": "53219277c2b627b126fff00eddb3161a283aa9ad27be8c133235377cb4fe2e63",
+    "photos/09.jpg": "434d64b7fa75eaea4feb1cd11c4ae17d07fcce0c6e4d6ba2f5515e8695f7325a"
+  }
+}

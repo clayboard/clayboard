@@ -1,0 +1,76 @@
+{
+  "part_id": "widebody-kit",
+  "part_type": "widebody kit (multi-piece)",
+  "product": "ADRO G82 M4 carbon widebody kit V2: front over-fenders, side skirt extensions and rear over-fenders, both sides, as fitted on the car (bumper, hood and wing are not part of this exam)",
+  "sizes_mm": {
+    "x": 3750,
+    "y": 1990,
+    "z": 830
+  },
+  "sizes_source": "ADRO publishes no dimensions; estimated from our licensed G82 model (BMW published body width 1887 mm): length = front fender leading edge to the rear arch's trailing edge, width = 1887 mm stock plus about 50 mm per side for the flares, height = skirt bottom to front arch top",
+  "builder_photos": [
+    "photos/01.jpg",
+    "photos/02.jpg",
+    "photos/03.jpg",
+    "photos/04.jpg",
+    "photos/05.jpg"
+  ],
+  "heldout_photos": [
+    "photos/06.jpg"
+  ],
+  "cameras": {
+    "photos/06.jpg": null
+  },
+  "focus_points_mm": [
+    [
+      1420,
+      990,
+      210
+    ],
+    [
+      -1795,
+      990,
+      0
+    ],
+    [
+      -100,
+      960,
+      -380
+    ]
+  ],
+  "focus_note": "1 left front over-fender, arch top; 2 left rear over-fender, trailing edge; 3 left side skirt extension, mid-length",
+  "sources": {
+    "photos/01.jpg": {
+      "url": "https://cdn.shopify.com/s/files/1/0673/1064/9500/files/bmw_g82_M4WB_carbon-fiber_front.jpg?v=1784213509",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/02.jpg": {
+      "url": "https://cdn.shopify.com/s/files/1/0673/1064/9500/files/bmw_g82_M4WB_carbon-fiber_side.jpg?v=1784213510",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/03.jpg": {
+      "url": "https://cdn.shopify.com/s/files/1/0673/1064/9500/files/bmw_g82_M4WB_carbon-fiber_rear.jpg?v=1784213510",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/04.jpg": {
+      "url": "https://cdn.shopify.com/s/files/1/0673/1064/9500/files/bmw_g82_M4WB_carbon-fiber_RQ.jpg?v=1784213510",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/05.jpg": {
+      "url": "https://cdn.shopify.com/s/files/1/0673/1064/9500/files/bmw_g82_M4WB_carbon-fiber_hood.jpg?v=1784213512",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/06.jpg": {
+      "url": "https://cdn.shopify.com/s/files/1/0673/1064/9500/files/bmw_g82_M4WB_carbon-fiber_front_tipup.jpg?v=1784213509",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    }
+  },
+  "hashes": {
+    "photos/01.jpg": "5a60f975e01f7bfbaae90d597759ede3ce352646ff54a2b03e5034295acde57d",
+    "photos/02.jpg": "7f781094dc0635ae9522c6f9e62a135c70f482de3fdea8f75701528be06eaa93",
+    "photos/03.jpg": "dab320f8e4e58a29da65dd8f6bce62ebd7a125724f9b8feae88c60d6a482cd14",
+    "photos/04.jpg": "a517d582db85ca9d89ac844148cb38afc34a7545eb40437a77da9c3e52f806be",
+    "photos/05.jpg": "571d7890658beb4bca35337aa30a0f9c629ab51d1631577c9beb25a4a80b7280",
+    "photos/06.jpg": "7b86eee56c94e0f003dcaa2d5db075de086f321b3768c2d984d2571f0a05ceb5"
+  }
+}

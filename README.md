@@ -122,8 +122,10 @@ request that adds the zip to `runs/` in [clayboard-results](https://github.com/c
   it on a PC with files you cannot afford to lose.
 - **Scores are local.** Compare runs graded on the same PC with the same judges. Pictures are rendered with
   Blender's fast engine, which differs slightly between graphics cards.
-- **One exam part.** The starter pack is a single wheel spacer. A score on one part shows that everything works;
-  it does not rank anything.
+- **Two packs.** `starter-v1` is one simple wheel spacer: it shows that everything works on your PC.
+  `real-v1` is the real test: five real aftermarket car parts (a two-piece mesh wheel, a front bumper, a vented
+  carbon hood, a widebody kit and a canard) built from the sellers' product photos. Run it with
+  `/clayboard:run --pack real-v1`; the first run downloads its 52 photos and checks each one's fingerprint.
 - **The judges are AI too.** They are checked on every PC (a plain box must score far below the known-good
   model), but they are not people.
 
@@ -156,4 +158,6 @@ Your runs stay in `.clayboard` in your user folder until you delete that folder.
 
 Apache License 2.0, see `LICENSE`. The scripts that run inside Blender (`plugin/clayboard/blender/` and
 `plugin/clayboard/method_scripts/`) may also be used under the GNU GPL, version 3 or later. The starter exam pack
-(`plugin/packs/starter-v1/`) was made entirely by this project's own scripts and is CC0.
+(`plugin/packs/starter-v1/`) was made entirely by this project's own scripts and is CC0. The real-parts pack
+(`plugin/packs/real-v1/`) ships only links and fingerprints (CC0): its photos stay their owners' and are never
+copied into this repository. If a seller changes a picture, the fingerprint check refuses it.

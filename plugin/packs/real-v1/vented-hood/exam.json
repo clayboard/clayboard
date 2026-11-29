@@ -1,0 +1,171 @@
+{
+  "part_id": "vented-hood",
+  "part_type": "vented hood",
+  "product": "Alpha-N carbon vented hood for BMW G80 M3 / G82 M4 (part AN-0328), the whole hood panel",
+  "sizes_mm": {
+    "x": 1421,
+    "y": 1588,
+    "z": 284
+  },
+  "sizes_source": "Alpha-N publishes no dimensions; the hood replaces the OEM G82 hood, so the size is the OEM hood measured on our licensed BMW M4 Competition (G82) model (1421 long x 1588 wide x 284 tall)",
+  "builder_photos": [
+    "photos/01.jpg",
+    "photos/02.jpg",
+    "photos/03.jpg",
+    "photos/04.jpg",
+    "photos/05.jpg",
+    "photos/06.jpg",
+    "photos/07.jpg",
+    "photos/08.jpg",
+    "photos/09.jpg",
+    "photos/10.jpg",
+    "photos/11.jpg",
+    "photos/12.jpg",
+    "photos/13.jpg",
+    "photos/14.jpg",
+    "photos/15.jpg"
+  ],
+  "heldout_photos": [
+    "photos/16.jpg",
+    "photos/17.jpg"
+  ],
+  "cameras": {
+    "photos/16.jpg": {
+      "fov_deg": 56.7427,
+      "matrix_world": [
+        [
+          -0.719118,
+          -0.378245,
+          0.582924,
+          1340.449848
+        ],
+        [
+          0.686266,
+          -0.518315,
+          0.510283,
+          1318.740898
+        ],
+        [
+          0.109126,
+          0.766995,
+          0.632306,
+          1375.152372
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    "photos/17.jpg": null
+  },
+  "focus_points_mm": [
+    [
+      -250,
+      330,
+      90
+    ],
+    [
+      100,
+      0,
+      130
+    ],
+    [
+      680,
+      700,
+      -100
+    ]
+  ],
+  "focus_note": "1 left heat-extraction vent opening (rear half); 2 centre ridge between the vents; 3 front-left corner of the leading edge",
+  "sources": {
+    "photos/01.jpg": {
+      "url": "https://cdn.shopify.com/s/files/1/0381/6895/2972/products/52263513821_a5df10a0eb_b_1024x1024_80d38a9d-f884-4e07-899b-b7c8268b861a.jpg?v=1674254307",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/02.jpg": {
+      "url": "https://autocouturemotoring.com/cdn/shop/products/52262542922_30051066de_b_2048x2048_7177d585-74dd-45b2-8874-b1217352a0bc_1000x.jpg?v=1674254235",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/03.jpg": {
+      "url": "https://cdn.shopify.com/s/files/1/0381/6895/2972/products/52263523958_e782acfbec_b_1024x1024_ba429b13-fa3d-49be-addb-0cbee5431ae2.jpg?v=1674254241",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/04.jpg": {
+      "url": "https://autocouturemotoring.com/cdn/shop/products/52263783159_bcc06c3521_b_1024x1024_9e1cf699-c6fb-4113-b744-c4246cda6a39_1000x.jpg?v=1674254240",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/05.jpg": {
+      "url": "https://cdn.shopify.com/s/files/1/0381/6895/2972/products/AH1.jpg?v=1675284276",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/06.jpg": {
+      "url": "https://autocouturemotoring.com/cdn/shop/products/52275278533_4c5217d889_b_1024x1024_95c0eee5-046d-4eba-83a4-009d0d8f1fcd_1000x.jpg?v=1674254236",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/07.jpg": {
+      "url": "https://cdn.shopify.com/s/files/1/0381/6895/2972/products/52275522724_e09d0b1d2b_b_1024x1024_1badab35-99b7-444b-a778-a6f0e6aa79cb.jpg?v=1674254238",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/08.jpg": {
+      "url": "https://autocouturemotoring.com/cdn/shop/products/52275278553_e8b6051350_b_1024x1024_96f05e9c-8faa-4ff4-ae9a-7b286c83f824_1000x.jpg?v=1674254237",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/09.jpg": {
+      "url": "https://autocouturemotoring.com/cdn/shop/products/52262542162_1d6696ecd7_b_1024x1024_3aa2cc97-8f47-4aa8-92e6-60e5928eaabf_1000x.jpg?v=1674254237",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/10.jpg": {
+      "url": "https://autocouturemotoring.com/cdn/shop/products/52263512351_cd9faebfb6_b_1024x1024_79ebe561-9b2a-4fb6-bf95-e10bc6ebb1fb_1000x.jpg?v=1674254241",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/11.jpg": {
+      "url": "https://autocouturemotoring.com/cdn/shop/products/52263511911_84f1d75630_b_1024x1024_1b8df36f-f6c3-48df-aef9-35af51e7407e_1000x.jpg?v=1674254239",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/12.jpg": {
+      "url": "https://autocouturemotoring.com/cdn/shop/products/52262540772_4a3174c897_b_1024x1024_132df4be-5ae3-4c26-9733-b12f78483a4b_1000x.jpg?v=1674254236",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/13.jpg": {
+      "url": "https://autocouturemotoring.com/cdn/shop/products/52263991385_c3ceb7cecb_b_1024x1024_a054223a-4c48-4d17-b7ed-899537f5f01d_1000x.jpg?v=1674254236",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/14.jpg": {
+      "url": "https://cdn.shopify.com/s/files/1/0067/6236/4997/files/53201609219_78e453b109_b.jpg?v=1772126759",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/15.jpg": {
+      "url": "https://cdn.shopify.com/s/files/1/0067/6236/4997/files/53991434781_1b5944e2d1_b.jpg?v=1784925652",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/16.jpg": {
+      "url": "https://autocouturemotoring.com/cdn/shop/products/52263992845_e0ec3abbdf_b_1024x1024_94d132ff-5439-4297-af89-86780f268e58_1000x.jpg?v=1674254237",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/17.jpg": {
+      "url": "https://cdn.shopify.com/s/files/1/0067/6236/4997/files/54931004828_9a070a8c7e_b.jpg?v=1772126759",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    }
+  },
+  "hashes": {
+    "photos/01.jpg": "26b4fb6d6b649f212bcac689d02a23e365213d1008eaaa5a1c506de6af151b50",
+    "photos/02.jpg": "c778bfcc1f046d3245f04a63ca862b7322d9ee8f2a230fa97890b4da9864f4e6",
+    "photos/03.jpg": "f68eb4a6ab690ba3656261ea6d3ec4e584427d0ebba82da12d6fb0fb75f62ef1",
+    "photos/04.jpg": "4054f8bfa9a8196a4a22f948f221c8b997516e85dbbda68ab08ad31db3c4ede9",
+    "photos/05.jpg": "a317c0761aaf48032df3797d26c19cd0fb04f508dc322594ecd9b677d394c92f",
+    "photos/06.jpg": "c435d28f21829bd6f06ead03f689f6918ca83c9b8897131eb9388fb75e1842cb",
+    "photos/07.jpg": "28f64ab960ac9c76032056ba494874d768762f03013ca7ee710b92546dcf776b",
+    "photos/08.jpg": "d9445fc42542e5cb564a2212d519133281404069cfc0d0a2b21d38fc65017291",
+    "photos/09.jpg": "946975416e86dc687cb72b6adb8560f82c4bebc0c3cfa3c2e555e163b5a474f7",
+    "photos/10.jpg": "06ed143d8c161ee44612d898eb659be5a04a8f07c4ae3cf635dd9a3f1582ebd5",
+    "photos/11.jpg": "9201d6c051bb1c1e87511919d1378d3456cf0a18263b535747dfb37f20cff77f",
+    "photos/12.jpg": "e8043f559e922f18ffc0f99338824923458bee2034f5528416e2cd0e55020559",
+    "photos/13.jpg": "a60e6f002279b62423decd36cee6e4102edff99973bb12e387f5933e210744a6",
+    "photos/14.jpg": "a99d498a6d756572cafc4b135566384952874e0f2f06673f685dce8cc96038c5",
+    "photos/15.jpg": "51e4bf1079c2e1505fedbaf739c3da3ff2795bdcad02f372fe94f51c4ed8227c",
+    "photos/16.jpg": "a2f5a33360973c0ebe4bfdf8319339b6557920ef2cf734f1854904a7c988afe8",
+    "photos/17.jpg": "bcda808abd0690166323a93ef263a066829a8df65735203121e268a7910ff482"
+  }
+}

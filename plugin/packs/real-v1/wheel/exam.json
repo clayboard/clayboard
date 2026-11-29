@@ -1,0 +1,125 @@
+{
+  "part_id": "wheel",
+  "part_type": "road wheel",
+  "product": "BBS LM276 17x8.5 ET18 two-piece mesh wheel (one wheel, as fitted on the car's left side: outer face toward +Y)",
+  "sizes_mm": {
+    "x": 457,
+    "y": 239,
+    "z": 457
+  },
+  "sizes_source": "published 17x8.5 in (431.8 mm bead seat, 215.9 mm between flanges) plus standard J rim flanges = 457 mm overall diameter, 239 mm overall width",
+  "builder_photos": [
+    "photos/01.jpg",
+    "photos/02.jpg",
+    "photos/03.jpg",
+    "photos/04.jpg",
+    "photos/05.jpg",
+    "photos/06.jpg",
+    "photos/07.jpg",
+    "photos/08.jpg",
+    "photos/09.jpg",
+    "photos/10.jpg",
+    "photos/11.jpg",
+    "photos/12.jpg"
+  ],
+  "heldout_photos": [
+    "photos/13.jpg",
+    "photos/14.jpg"
+  ],
+  "cameras": {
+    "photos/13.jpg": null,
+    "photos/14.jpg": null
+  },
+  "focus_points_mm": [
+    [
+      0,
+      20,
+      0
+    ],
+    [
+      0,
+      110,
+      205
+    ],
+    [
+      130,
+      70,
+      -130
+    ]
+  ],
+  "focus_note": "1 centre cap and hub face; 2 outer lip and its rivet ring at the top; 3 spoke-to-lip junction, front-lower",
+  "sources": {
+    "photos/01.jpg": {
+      "url": "https://ewheelworks.us/cdn/shop/files/IMG_0890_3fd4e370-4d55-4f5d-8c80-c0e74c07c3ae_1024x1024@2x.jpg?v=1747241396",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/02.jpg": {
+      "url": "https://cdn.shopify.com/s/files/1/0505/9991/9798/files/IMG_2382.jpg?v=1747241426",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/03.jpg": {
+      "url": "https://cdn.shopify.com/s/files/1/0505/9991/9798/files/IMG_2383.jpg?v=1747241266",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/04.jpg": {
+      "url": "https://ewheelworks.us/cdn/shop/files/IMG_2402_2048x.jpg?v=1747241250",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/05.jpg": {
+      "url": "https://cdn.shopify.com/s/files/1/0505/9991/9798/files/IMG_0892_14ce5c55-b400-4b23-831f-515053e87dd4.jpg?v=1747241316",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/06.jpg": {
+      "url": "https://cdn.shopify.com/s/files/1/0505/9991/9798/files/IMG_0884_414a823d-9b0e-4cfa-8df7-b3c7ba16bfae.jpg?v=1747241378",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/07.jpg": {
+      "url": "https://ewheelworks.us/cdn/shop/files/IMG_2397_1024x1024@2x.jpg?v=1747241306",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/08.jpg": {
+      "url": "https://cdn.shopify.com/s/files/1/0505/9991/9798/files/IMG_2380.jpg?v=1747241294",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/09.jpg": {
+      "url": "https://ewheelworks.us/cdn/shop/files/IMG_0886_a62c3e7b-3a71-485d-9ef5-14f68ced95cb_1024x1024@2x.jpg?v=1747241386",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/10.jpg": {
+      "url": "https://ewheelworks.us/cdn/shop/files/IMG_2430_1024x1024@2x.jpg?v=1747241282",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/11.jpg": {
+      "url": "https://cdn.shopify.com/s/files/1/0505/9991/9798/files/IMG_0888_9adcf197-dbe2-4aeb-bba8-3e8e8ea5a152.jpg?v=1747241339",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/12.jpg": {
+      "url": "https://ewheelworks.us/cdn/shop/files/IMG_2429_1024x1024@2x.jpg?v=1747241444",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/13.jpg": {
+      "url": "https://cdn.shopify.com/s/files/1/0505/9991/9798/files/IMG_2420.jpg?v=1747241404",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/14.jpg": {
+      "url": "https://ewheelworks.us/cdn/shop/files/IMG_2410_1024x1024@2x.jpg?v=1747241328",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    }
+  },
+  "hashes": {
+    "photos/01.jpg": "6ceb34d7c45be21fe4464f5ce7dd0827de6fa8f591a951eaf5cc5a08aa418ce1",
+    "photos/02.jpg": "55eba6f7efaf248d75e8211865eeb989bb87d890b555428bbb1490948792d411",
+    "photos/03.jpg": "74effd496feb911bd534bfaa43e0d95f6cb591ab35d1932eb595f88d73453596",
+    "photos/04.jpg": "772ddf1de28e06985b990376c2a4a0f6217ae3ea9b6d2fe9e63d775a287329e7",
+    "photos/05.jpg": "abf96eab717719bd5450d2176ba237c479c9ea09263389ca516337989f455f02",
+    "photos/06.jpg": "21dcfbc5159e015c5ae5524b4de78f4f37c0c3244c2fcd4e0ae1aed105417074",
+    "photos/07.jpg": "112f702e262f164023b7f2baa2d805ec108d046ad8f71ce7741e7b199b388b31",
+    "photos/08.jpg": "23fe20150b3fd2c3d68dacb965665a5054b75d4fdd5ee5846b2ec55c0b8acfdf",
+    "photos/09.jpg": "9762e504da212018df1f93b7e21a1aaf388ca7aa518380e4556756daa419adfc",
+    "photos/10.jpg": "01ab0242e455688a1e67ac45548b763d52f96949ddd935cf204ccaf8f0a11ad6",
+    "photos/11.jpg": "43febe37d444b4a37008e30bdd45b38a1c5c35da46d91b190c0e6ad248adbe25",
+    "photos/12.jpg": "5e5c7866fcf37aea36b6b7aabb5865696a54d74b376b82650245b2c867b71712",
+    "photos/13.jpg": "47c83a3b00c51b298446b48680067ead6c5dd304b9e8dd6b7faa34d428cb6a33",
+    "photos/14.jpg": "0659f2defe86eeb5e7616f685412fb1b5c8e1570d4f2d5809b70a69cab0e26c7"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "real-v1",
+  "title": "Real parts: five aftermarket car parts from retailer photos",
+  "kind": "link",
+  "licence": "pack files CC0-1.0; every photo stays its owner's and is only linked (see each exam.json sources)",
+  "subject": "car parts",
+  "contamination_words": [
+    "bbs",
+    "lm276",
+    "adro",
+    "alpha-n",
+    "alphan",
+    "autotecknic",
+    "ewheelworks"
+  ]
+}

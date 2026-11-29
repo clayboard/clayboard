@@ -1,0 +1,77 @@
+{
+  "part_id": "front-bumper",
+  "part_type": "front bumper",
+  "product": "ADRO BMW G8X M3/M4 front bumper V1 (non-widebody, part A14A11-2101), the full bumper as fitted",
+  "sizes_mm": {
+    "x": 656,
+    "y": 1864,
+    "z": 565
+  },
+  "sizes_source": "ADRO publishes no dimensions; the V1 bumper replaces the OEM bumper, so the size is the envelope of the OEM G82 front bumper measured on our licensed BMW M4 Competition (G82) model (656 long x 1864 wide x 565 tall; the model is within 1 % of BMW's published 4794 mm length)",
+  "builder_photos": [
+    "photos/01.jpg",
+    "photos/02.png",
+    "photos/03.png",
+    "photos/04.png"
+  ],
+  "heldout_photos": [
+    "photos/06.jpg",
+    "photos/07.png"
+  ],
+  "cameras": {
+    "photos/06.jpg": null,
+    "photos/07.png": null
+  },
+  "focus_points_mm": [
+    [
+      250,
+      450,
+      -60
+    ],
+    [
+      300,
+      0,
+      -120
+    ],
+    [
+      150,
+      880,
+      -250
+    ]
+  ],
+  "focus_note": "1 left main intake opening and its inner edge; 2 centre lower opening under the kidneys; 3 left outer corner, air curtain and splitter edge",
+  "sources": {
+    "photos/01.jpg": {
+      "url": "https://cdn.shopify.com/s/files/1/0673/1064/9500/files/01_690a7443-ae0e-408b-8bfa-6f035e079dfb.jpg?v=1784213383",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/02.png": {
+      "url": "https://cdn.shopify.com/s/files/1/0673/1064/9500/files/02_1719f6d4-367c-4ab4-9e78-04fbc0e7873e.png?v=1784213381",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/03.png": {
+      "url": "https://cdn.shopify.com/s/files/1/0673/1064/9500/files/06_606e9c0b-4e55-4b54-9386-705c0bde52b6.png?v=1784213404",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/04.png": {
+      "url": "https://cdn.shopify.com/s/files/1/0673/1064/9500/files/07_c7ae6429-5272-48d5-9030-9e0f6624546d.png?v=1784213403",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/06.jpg": {
+      "url": "https://cdn.shopify.com/s/files/1/0747/8713/products/adro-g8x-m3-m4-front-bumper-aero-kit-front-q.jpg?v=1692922506",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    },
+    "photos/07.png": {
+      "url": "https://cdn.shopify.com/s/files/1/0673/1064/9500/files/04_85d11def-f970-4e5d-baf0-2a20a61c78f3.png?v=1784213402",
+      "licence": "the retailer's photo, all rights reserved by its owner; linked, never copied or redistributed"
+    }
+  },
+  "hashes": {
+    "photos/01.jpg": "58f07cfe2e188b7ee7e7ac77756a081f2f60baf3a51872df1991b725f7a50f43",
+    "photos/02.png": "b24c8c2605f4a9ff4bdddfb38a8fd60bfc9f0575a635f8951e7a19fc679b832a",
+    "photos/03.png": "d63a4917fa270fce51e4dd3aaee3fbebb32e2253f8a8e50606cde8b37fe2936e",
+    "photos/04.png": "3b27a744e910b0d87aa13cdb57e503ff9128ea229cdf3d83009d7c2b19713d3f",
+    "photos/06.jpg": "d0e323cfe6535c2319ec32550b8d69096f857ff832a957b00191f6c647c6600b",
+    "photos/07.png": "ec0d10ac346def158599e75185f8ea664c6a87ecd3d822461eabbe58cee40a8e"
+  }
+}
