@@ -1,0 +1,7 @@
+numpy
+scipy
+trimesh
+pillow
+opencv-python
+shapely
+pytest

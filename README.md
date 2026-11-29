@@ -1,0 +1,148 @@
+# Clayboard
+
+A test for one question: **how well can an AI build a real 3D part from photos?**
+
+It gives an AI a few product photos and the part's real sizes, lets it build the part in Blender on your PC, then
+has blind judges grade the result against photos the builder never saw. You get a score out of 10 per part and a
+page that shows every run.
+
+It runs on your own PC and your own Claude subscription. It is free. Nothing is uploaded.
+
+> First public version. Windows only.
+
+## What you need
+
+- Windows 10 or 11, 16 GB of memory (4 GB free while it runs), 5 GB of free disk space
+- [Python](https://www.python.org/downloads/) 3.11 or newer (keep "py launcher" ticked in the installer)
+- [Blender](https://www.blender.org/download/) 5.0 (exactly this version: the judges score pictures, and Blender
+  versions draw them slightly differently)
+- [Claude Code](https://claude.com/claude-code), signed in with a Claude Pro or Max subscription (an API key works only if you choose it, see below).
+  It must be a recent one: if you installed it a while ago, run `claude update` first. `/clayboard:doctor` checks
+  that it knows every option the bench passes to it.
+
+## Install
+
+In a terminal:
+
+```
+claude plugin marketplace add DeanPatterson1/clayboard
+```
+
+```
+claude plugin install clayboard@clayboard
+```
+
+Then start Claude Code (a new session: one that was already open before the install does not have the
+commands yet) and type:
+
+```
+/clayboard:doctor
+```
+
+`doctor` checks the PC and leads you through what is missing: the bench's own Python parts (one download, kept in
+its own folder), and a one-time check of the judges.
+
+## Use
+
+| Type | What happens |
+|---|---|
+| `/clayboard:doctor` | Checks this PC. Every problem comes with its fix. |
+| `/clayboard:run` | Tells you what a run uses, asks, then builds in the background. |
+| `/clayboard:grade` | Blind judges grade a finished run. |
+| `/clayboard:board` | Opens the scoreboard page. |
+
+A build or a check of the judges runs in the background. To see how it is doing, ask Claude ("how is the bench
+run doing?"): it shows the job's last lines (the `status` command). You can ask for other things the same way
+("export my last run").
+
+## What it uses of your subscription
+
+Everything runs through your own Claude sign-in, the same way your own use of Claude Code does, and counts
+against the same limits.
+
+One exception, and you choose it: if the Codex command-line tool is installed and signed in on your PC, the bench
+uses it as a second judge, and half of the judge calls then count against your Codex sign-in. `/clayboard:doctor`
+says so before the first call. To judge with Claude alone, tell Claude "judge with Claude alone" (it runs
+`panel one-vendor`).
+
+You can also choose who builds. Claude builds by default; tell Claude "build with Astra" and OpenAI's
+gpt-6.2-astra builds the parts instead, through the Codex command-line tool on your PC. That build counts against
+your own Codex sign-in (your ChatGPT account), not your Claude subscription, and the judges stay the same.
+`/clayboard:doctor` checks that Codex is installed, new enough (0.170 or newer) and signed in with a ChatGPT
+account; a Codex signed in with an API key is not used, because it would bill per use.
+
+| Step | Use |
+|---|---|
+| Checking the judges (once per PC) | about 8 judge calls |
+| Building one part | up to 60 turns and 45 minutes of the builder model |
+| Grading a run | 4 judge calls per part, plus 4 for a control check |
+
+A run is capped (3 runs a week by default; you can change the numbers in `settings.json` in the `.clayboard` folder
+in your user folder). `/clayboard:run` shows the figures for your run before it starts. When your limit is reached, the job pauses and can be continued later.
+
+**It never costs money unless you choose that.** By default the bench stops while a Claude API key is set in your
+shell, because the AI tool would then bill per use, and nobody should be billed by surprise. It never turns on or
+buys extra paid usage. An OpenAI key you keep for other programs is fine: the bench never hands it to an AI tool. A
+Codex that is signed in with an API key is not used as a judge.
+
+**Your own Claude API key is your choice.** If you would rather pay per use with your own key than use a
+subscription, tell Claude "use my own API key for the bench" (it runs `own-key on`, which writes
+`"use_my_api_key": true` to `settings.json`). From then on Claude Code is given your key and every builder and judge
+call is billed to it. `own-key off` goes back to the default.
+
+**Anthropic's rules are yours to follow.** Clayboard runs your own, unmodified Claude Code on your own PC. It never
+sees, stores or passes on your Claude sign-in. Anthropic's
+[Legal and compliance page](https://code.claude.com/docs/en/legal-and-compliance) says Pro and Max usage limits
+"assume ordinary, individual usage". A few runs a week fits that. If you plan to run the bench a lot, or for anyone
+other than yourself, use your own API key (`own-key on`). That is the sign-in Anthropic names for this kind of work.
+Clayboard is an independent project and is not made by or endorsed by Anthropic.
+
+## What stays on your PC
+
+Everything. Runs, pictures, logs and scores live in `.clayboard` in your user folder. No command uploads
+anything. If you want to share a result, `export` writes a zip with your user name, home folder and PC name
+removed, without the exam photos and without the judges' comments. Sending it is your own step.
+
+## Honest limits
+
+- **Windows only.** macOS and Linux come later.
+- **No sandbox yet.** The building AI runs commands on your PC. It works inside its own job folder and is guarded
+  (blocked commands, a watcher on the programs it starts), which lowers the risk but does not remove it. Do not run
+  it on a PC with files you cannot afford to lose.
+- **Scores are local.** Compare runs graded on the same PC with the same judges. Pictures are rendered with
+  Blender's fast engine, which differs slightly between graphics cards.
+- **One exam part.** The starter pack is a single wheel spacer. A score on one part shows that everything works;
+  it does not rank anything.
+- **The judges are AI too.** They are checked on every PC (a plain box must score far below the known-good
+  model), but they are not people.
+
+## When something is off
+
+`/clayboard:doctor` is the place to look: every problem it finds comes with its fix. Three cases worth knowing:
+
+- **A judge tool is gone** (uninstalled, or your PC no longer finds it). Jobs stop and name the tool. They never
+  switch judges quietly, because scores from two different sets of judges cannot be compared. To switch on
+  purpose, tell Claude "judge with Claude alone" (it runs `panel one-vendor`, which writes `"panel": "one-vendor"`
+  to `settings.json`); the judges are then checked again (about 8 calls).
+- **`settings.json` or the judge file is damaged.** Every command says so and names the file. Correct it or
+  delete it; nothing is overwritten for you.
+- **The bench's own Python folder is broken** (for example after a Python update). `/clayboard:doctor` notices
+  and offers to set it up again.
+
+## Remove it
+
+```
+claude plugin uninstall clayboard@clayboard
+```
+
+```
+claude plugin marketplace remove clayboard
+```
+
+Your runs stay in `.clayboard` in your user folder until you delete that folder.
+
+## Licence
+
+Apache License 2.0, see `LICENSE`. The scripts that run inside Blender (`plugin/clayboard/blender/` and
+`plugin/clayboard/method_scripts/`) may also be used under the GNU GPL, version 3 or later. The starter exam pack
+(`plugin/packs/starter-v1/`) was made entirely by this project's own scripts and is CC0.

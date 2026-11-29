@@ -1,0 +1,15 @@
+{
+  "id": "starter-v1",
+  "title": "Starter pack: wheel spacer",
+  "kind": "open",
+  "licence": "CC0-1.0",
+  "subject": "car parts",
+  "made_by": "blender/starter_make.py + starter_photos.py (procedural; no third-party material)",
+  "contamination_words": [],
+  "control": {
+    "part": "wheel-spacer",
+    "glb": "control/control.glb",
+    "sha256": "500811ecb986ecd6e301995a4ca1ed4cd2795396a9f2d1e83a13e386519bc7d9",
+    "basis": "the script-made model the photos were rendered from"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "order": ["reference", "one-vendor"],
+  "panels": {
+    "reference": {
+      "needs": ["claude-cli", "codex-cli"],
+      "panel": [
+        {"id": "claude-grader", "harness": "claude-cli", "model": "claude-opus-5-5", "calls": 2},
+        {"id": "gpt-grader", "harness": "codex-cli", "model": "gpt-6-astra", "effort": "high", "calls": 2}
+      ]
+    },
+    "one-vendor": {
+      "needs": ["claude-cli"],
+      "panel": [
+        {"id": "claude-grader", "harness": "claude-cli", "model": "claude-opus-5-5", "calls": 4}
+      ]
+    }
+  },
+  "swap": {"claude-opus-5-5": "claude-fable-5-2"},
+  "max_turns": 15,
+  "call_max_minutes": 15,
+  "unstable_spread": 3.4,
+  "drift_delta": 1.1
+}

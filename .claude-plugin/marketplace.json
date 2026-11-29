@@ -1,0 +1,14 @@
+{
+  "name": "clayboard",
+  "owner": { "name": "Clayboard" },
+  "metadata": {
+    "description": "Clayboard: measure how well an AI builds a 3D model from photos, on your own PC."
+  },
+  "plugins": [
+    {
+      "name": "clayboard",
+      "source": "./plugin",
+      "description": "Have an AI build a 3D part from photos in Blender, then have blind judges grade it. Runs on your PC and your own Claude subscription. Nothing is uploaded."
+    }
+  ]
+}

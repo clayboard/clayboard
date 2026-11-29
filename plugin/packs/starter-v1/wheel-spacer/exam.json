@@ -1,0 +1,111 @@
+{
+  "part_id": "wheel-spacer",
+  "part_type": "wheel spacer",
+  "product": "Bolt-on wheel spacer with studs, 5x120, 25 mm (generic; as fitted on the car's left side: outboard face toward +Y)",
+  "sizes_mm": {
+    "x": 150.0,
+    "y": 54.0,
+    "z": 150.0
+  },
+  "sizes_source": "exact: made by the pack's own script",
+  "builder_photos": [
+    "photos/01.jpg",
+    "photos/02.jpg",
+    "photos/03.jpg",
+    "photos/04.jpg",
+    "photos/05.jpg",
+    "photos/06.jpg"
+  ],
+  "heldout_photos": [
+    "photos/07.jpg",
+    "photos/08.jpg"
+  ],
+  "cameras": {
+    "photos/07.jpg": {
+      "fov_deg": 28.000002,
+      "matrix_world": [
+        [
+          -0.309017,
+          -0.788461,
+          0.531824,
+          393.287152
+        ],
+        [
+          0.951056,
+          -0.256187,
+          0.1728,
+          127.786741
+        ],
+        [
+          0.0,
+          0.559193,
+          0.829038,
+          613.078356
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "photos/08.jpg": {
+      "fov_deg": 28.000002,
+      "matrix_world": [
+        [
+          0.927184,
+          -0.230631,
+          0.295194,
+          182.437956
+        ],
+        [
+          0.374607,
+          0.570831,
+          -0.730631,
+          -451.549798
+        ],
+        [
+          0.0,
+          0.788011,
+          0.615661,
+          380.495608
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "focus_points_mm": [
+    [
+      48.541,
+      27.0,
+      35.267
+    ],
+    [
+      60.0,
+      -7.0,
+      0.0
+    ],
+    [
+      0.0,
+      9.0,
+      36.25
+    ]
+  ],
+  "focus_note": "1: a stud tip (the studs stick out of the outboard face); 2: a counterbore pocket round a wheel-bolt hole, outboard face; 3: the hub-centric lip ring on the outboard face.",
+  "hashes": {
+    "photos/01.jpg": "092c91667286152ecc67706939d72d2ae0684b2ed307e43def41078f6346c934",
+    "photos/02.jpg": "dce01987024f46533d2631e656ea4a06501e776c309439efa55a36ee1c61888a",
+    "photos/03.jpg": "a066fb7ad1a15ae7d2e0a19df8465aa5cca80729d3efdb11be41b0a3453ce0ab",
+    "photos/04.jpg": "bbe829d4ba40fc15fb97ab61380c92e5e9d28dd4f07ac5a02255c5012f5a497c",
+    "photos/05.jpg": "50a89b21b9d3caf6babb0ca8e799946fd69321acabdd2e1b32acff5126139acd",
+    "photos/06.jpg": "62ebccba83f794db586376689b8e7c109b89e0260aba74b397944033def61eda",
+    "photos/07.jpg": "d3c66e95629ba5fa6880d9393a353ee0aad8e255d094a0c12d5a470e3e45db3c",
+    "photos/08.jpg": "cac3639bf2ff267bbcb1fc172e608d1888e1df855bd77a4aaecb8ff5ac1db243"
+  }
+}

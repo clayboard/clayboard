@@ -1,0 +1,4 @@
+# The repo around this folder ignores 3D models; here they are test fixtures and pack files that must ship.
+!*.glb
+__pycache__/
+.pytest_cache/

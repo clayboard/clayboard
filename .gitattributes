@@ -1,0 +1,2 @@
+# Exam pack files are fingerprinted (exam.py, packs.py): keep them byte-exact.
+plugin/packs/** -text

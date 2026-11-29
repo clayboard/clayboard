@@ -1,0 +1,7 @@
+{
+  "name": "clayboard",
+  "version": "0.1.0",
+  "description": "Have an AI build a 3D part from photos in Blender, then have blind judges grade it. Runs on your PC and your own Claude subscription. Nothing is uploaded.",
+  "author": { "name": "Clayboard" },
+  "license": "Apache-2.0"
+}

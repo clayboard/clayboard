@@ -1,0 +1,20 @@
+{
+ "id": "codex-gpt-6-2-astra",
+ "label": "Astra",
+ "names": [
+  "astra",
+  "gpt-6.2-astra",
+  "codex",
+  "openai",
+  "gpt"
+ ],
+ "kind": "scripted",
+ "vendor": "codex",
+ "model": "gpt-6.2-astra",
+ "effort": "high",
+ "harness": "codex-cli",
+ "tool_calls_per_turn": 4,
+ "min_cli_version": "0.170.0",
+ "added": "2026-11-18",
+ "note": "OpenAI's gpt-6.2-astra as the builder, through the Codex command-line tool at high effort. It runs on the user's own Codex sign-in (a ChatGPT account, never an API key) and needs Codex 0.170 or newer (older ones do not know this model). Codex counts every tool call as a step, so its step cap is 4 per turn: with the same 60 turns it would stop long before the 45-minute clock, and the clock is meant to be the limit for every builder."
+}

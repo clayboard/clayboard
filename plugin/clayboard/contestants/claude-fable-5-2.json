@@ -1,0 +1,15 @@
+{
+ "id": "claude-fable-5-2",
+ "label": "Claude",
+ "names": [
+  "claude",
+  "fable",
+  "claude-fable-5-2"
+ ],
+ "kind": "scripted",
+ "vendor": "claude",
+ "model": "claude-fable-5-2",
+ "harness": "claude-cli",
+ "added": "2026-11-12",
+ "note": "baseline builder, owner choice 2026-11-12"
+}
