@@ -97,6 +97,13 @@ worth something:
 The judges are AI, not people. That is the honest weak spot; it's why the box check exists and why the 3D files
 are public.
 
+We also check the judges against a person. On 30 November 2026 the maintainer scored 18 parts blind, the same
+way the judges do. The judges put the parts in a similar order (rank correlation 0.63) but scored about 1.3
+points lower on average. Reading the disagreements turned up one real judge mistake: judges never saw the
+brief, so a part asked for as one piece of a set was marked down for the missing rest of the set. Judges are
+now told what was asked for. Where the judges were stricter on real flaws (for example a hood with shallow
+vents), they were left as they are. One person's ratings are a small check, not a proof.
+
 ## Does anything leave my PC?
 
 Clayboard itself has no telemetry and uploads nothing. Three things do go out, and you should know them:

@@ -390,6 +390,30 @@ def test_fill_grade_prompt_lists_files_and_keeps_json_braces():
     assert "Read tool" in grade.fill_grade_prompt(CLAUDE, "abc123", ["photos/p1.jpg"], DEFECTS)
 
 
+def test_judge_is_told_what_was_asked_so_a_set_in_the_photos_is_not_counted_missing():
+    """Owner check 2026-11-30: judges marked a single canard down as 'one of a set of four' because they never saw
+    the brief. The exam's product line goes into the prompt; without one the block is left out entirely."""
+    asked = "AutoTecknic canard: ONE piece only, the lower left one"
+    p = grade.fill_grade_prompt(CLAUDE, "abc123", ["photos/p1.jpg"], DEFECTS, asked)
+    assert asked in p and "do not count the others as missing" in p and "{asked}" not in p
+    bare = grade.fill_grade_prompt(CLAUDE, "abc123", ["photos/p1.jpg"], DEFECTS)
+    assert "{asked}" not in bare and "was asked to build" not in bare and "{product}" not in bare
+
+
+def test_asked_text_is_one_short_line():
+    t = grade.asked_text("line one\nline two\n\n" + "x" * 2000)
+    product = t.split("asked to build: ", 1)[1].split("\n", 1)[0]
+    assert "\n" not in product and len(product) == grade.MAX_ASKED and product.startswith("line one line two")
+
+
+def test_run_panel_passes_the_brief_to_the_real_judge_call(tmp_path, monkeypatch):
+    seen = []
+    monkeypatch.setattr(grade, "call_judge", lambda *a, product=None: seen.append(product) or (_ for _ in ()).throw(
+        grade.LimitHit("stop")))
+    grade.run_panel(tmp_path, "abc123", ["photos/p1.jpg"], {"panel": [CLAUDE]}, DEFECTS, product="one canard")
+    assert seen == ["one canard"]
+
+
 def test_answer_template_has_no_sample_values():
     """The JSON template must not show values a judge can copy (0, false, ""): placeholders only."""
     t = (paths.TOOL_DIR / "prompts" / "grade.md").read_text(encoding="utf-8")
@@ -586,7 +610,7 @@ def _cli_env(tmp_path, monkeypatch, base_attr="RUNS_DIR"):
 
     panels = []
 
-    def fake_panel(packet, code, files, grader, defect_types, panel=None, call=None):
+    def fake_panel(packet, code, files, grader, defect_types, panel=None, call=None, product=None):
         assert pathlib.Path(packet).is_dir() and len(files) == 10
         seen.append(pathlib.Path(packet))
         panels.append(panel)

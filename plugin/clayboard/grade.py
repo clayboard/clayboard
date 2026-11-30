@@ -4,6 +4,7 @@ Started by cli.py, or directly (then it refuses a per-use key and takes the heav
 grade.py <run_id> [--calibration]
 """
 import argparse
+import functools
 import hashlib
 import json
 import os
@@ -53,6 +54,12 @@ AGY_JUDGE_SETTINGS = {"permissions": {"deny": ["command(*)", "write_file(*)", "m
                                                "execute_url(*)"]}}
 AGY_READ_TOOLS = ("read_file", "view_file", "list_dir", "find_by_name", "grep_search")   # path params must be inside
 AGY_JUDGE_TOOLS = AGY_READ_TOOLS + ("finish",)
+# What the maker was asked to build (the exam's "product" line), so a judge never marks a part down for the rest
+# of a set the photos show. One line, cut to MAX_ASKED: a pack's text, not an instruction channel.
+ASKED = ("\nWhat the maker was asked to build: {product}\n"
+         "Judge the model against that request. If the photos show more pieces than were asked for (a set, a pair,\n"
+         "the whole car), judge only the piece that was asked for and do not count the others as missing.\n")
+MAX_ASKED = 400
 EXAM_PHOTOS_MISSING = "exam photos missing"
 JUDGE_UNREACHABLE = "judge unreachable"
 # Statuses that end a grading session: every later call would end the same way (a usage limit, no sign-in).
@@ -202,6 +209,7 @@ def grader_version(grader: dict, rubric_path=None, defects_path=None, panel=None
         h.update(json.dumps({k: m.get(k) for k in ("id", "harness", "model", "effort", "calls")},
                             sort_keys=True).encode())
         h.update(prompt_template(m, rubric_path).replace("\r\n", "\n").encode())
+        h.update(json.dumps({"asked": ASKED, "max_asked": MAX_ASKED}).encode())
         h.update(json.dumps(grade_command(m, "<packet>", ["<file>"], max_turns, exe="<cli>")).encode())
         if m["harness"] == "agy-cli":       # its answer rules live in code, not in the command: hash them too
             h.update(json.dumps({"tools": AGY_JUDGE_TOOLS, "read": AGY_READ_TOOLS, "every_file": True}).encode())
@@ -233,10 +241,16 @@ def prompt_template(member: dict, rubric_path=None) -> str:
     return t.replace("{how_to_open}", HOW_TO_OPEN[member["harness"]])
 
 
-def fill_grade_prompt(member: dict, code: str, files: list[str], defect_types: list[str]) -> str:
+def asked_text(product) -> str:
+    one = " ".join(str(product).split())[:MAX_ASKED] if product else ""
+    return ASKED.replace("{product}", one) if one else ""
+
+
+def fill_grade_prompt(member: dict, code: str, files: list[str], defect_types: list[str], product=None) -> str:
     t = prompt_template(member)
     return (t.replace("{files}", "\n".join(f"- {f}" for f in files))
-             .replace("{defect_types}", ", ".join(defect_types)).replace("{code}", code))
+             .replace("{defect_types}", ", ".join(defect_types)).replace("{code}", code)
+             .replace("{asked}", asked_text(product)))
 
 
 def agy_exe() -> str:
@@ -461,10 +475,10 @@ def flag_unstable(spread, grader: dict) -> bool:
 
 # ---------------------------------------------------------------- panel calls
 
-def call_judge(member, packet, code, files, defect_types, max_turns, max_minutes) -> str:
+def call_judge(member, packet, code, files, defect_types, max_turns, max_minutes, product=None) -> str:
     """One real CLI call. Returns the judge's answer text; LimitHit on a usage limit, JudgeUnreachable when the
     CLI could not sign in or connect, ValueError on no answer."""
-    prompt = fill_grade_prompt(member, code, files, defect_types)
+    prompt = fill_grade_prompt(member, code, files, defect_types, product)
     cmd = grade_command(member, packet, files, max_turns)
     cap = JUDGE_CODEX_CAP if member["harness"] == "codex-cli" else None
     agy = member["harness"] == "agy-cli"
@@ -490,12 +504,12 @@ def call_judge(member, packet, code, files, defect_types, max_turns, max_minutes
         raise NoAnswer(f"{e}; the tool said: {said}") from e
 
 
-def run_panel(packet, code, files, grader, defect_types, panel=None, call=None) -> dict:
+def run_panel(packet, code, files, grader, defect_types, panel=None, call=None, product=None) -> dict:
     """Every member's calls (members in parallel, a member's calls in turn). A malformed answer is retried twice,
     then the call is dropped. A usage limit, or a judge that could not sign in or connect, ends the panel at once:
     no retry, no further call. Returns {"grades", "raw", "dropped", "paused", "unreachable"}; unreachable is None or
     "<member id>: <what its CLI said>"."""
-    call = call or call_judge
+    call = call or functools.partial(call_judge, product=product)
     panel = panel or grader["panel"]
     max_turns = max(grader.get("max_turns", 15), len(files) + 4)   # one Read per image if the judge goes serially
     max_minutes = grader.get("call_max_minutes", 15)
@@ -564,7 +578,7 @@ def grade_part(run_dir, part_id, exam, grader, defect_types, panel, key_path=Non
     packet, code = make_packet(run_dir, part_id, exam, key_path=key_path)
     try:
         files = packet_files(packet, code)
-        r = run_panel(packet, code, files, grader, defect_types, panel=panel)
+        r = run_panel(packet, code, files, grader, defect_types, panel=panel, product=exam.get("product"))
     finally:
         shutil.rmtree(packet, ignore_errors=True)
     key = json.loads(key_path.read_text(encoding="utf-8"))
