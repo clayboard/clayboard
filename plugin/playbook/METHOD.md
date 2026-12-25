@@ -24,6 +24,7 @@ How `/clayboard:make` works. Metres, glTF Y-up, front +Z, left +X. Every size co
 ## 4. Build from the numbers
 - Write `build.py` in the job folder. `surf.py` makes calm surfaces from edges, a few guide lines and creases; its header explains each function. Import it from the folder that `KIT where` prints.
 - An opening is straight or gently curved runs plus a measured radius per corner, never one smooth closed curve.
+- **Creases.** First decide on a close-up: sharp, or rounded with a radius? A sharp one is a line both sides share, with mesh rows along it, and each side stays calm right up to it. A rounded one keeps the same radius along its length. A crease that dies out does so slowly, over many times its own width.
 - Few guide lines, 25 mm apart or more. A stiff surface that misses one doubtful point beats a wavy one that hits them all.
 - Save with `save_parts`, export with `KIT assemble`. Delete the old GLB first, so a failed build cannot pass as a new one.
 
@@ -31,6 +32,7 @@ How `/clayboard:make` works. Metres, glTF Y-up, front +Z, left +X. Every size co
 - `KIT verify part.glb`: open edges, slivers, turned faces, UV faults, floating pieces, size.
 - `KIT gap part.glb neighbours.glb`: what it cuts into, and the gap along each edge.
 - `KIT dent part.glb dent.png`: ripples and dents show in colour.
+- `KIT dots part.glb dots.png`: **the reflection test, for every smooth or shiny surface.** The part becomes a black mirror in a black room full of white dots. Rows must run on in calm curves; dots that pinch, smear or jump show a dent, a ripple or a bad crease that clay pictures hide. At a real crease the rows may break once, cleanly. It also prints the wobble in degrees and the worst places. Do it after the first export and after every change to a surface, and compare the numbers. Hammered, cast or carved surfaces are allowed to wobble: compare with the photo.
 - `KIT overlay --mesh`: outline and edges over each photo, front **and** side.
 - `KIT render`: clay and stripe pictures. Look from all sides, also from behind and below.
 

@@ -20,6 +20,9 @@ Each one comes from a real build that went wrong and the fix that worked there. 
 - **Read the bend of a fold from the points on both sides; never type a guess.** A surface that misses its own points by more than 8 mm has a wrong fold.
 - **Forms that flow into each other are one skin with a fillet.** Separate plates pushed together never look moulded.
 
+- **Judge a smooth surface by its reflection, not in clay.** White dots on black show a ripple of 0.1 mm that a clay picture hides (`KIT dots`).
+- **At a crease, look at the dots on both sides.** They must stay calm right up to the line; a smear beside it means the crease leaked into the panel.
+
 ## Openings and edges
 - **Smoothing a whole outline at once makes it limp.** Straight runs stay straight; only corners are round, each with its own radius.
 - **A sheet that goes into an opening runs on out of sight.** A cut end in the middle of an opening is the first thing seen.

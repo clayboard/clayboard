@@ -100,3 +100,30 @@ def test_every_tool_explains_itself(name):
                         f"sys.argv = [{name!r}, '--help']; runpy.run_path({str(KIT / name)!r}, run_name='__main__')"],
                        capture_output=True, text=True, timeout=120)
     assert r.returncode == 0 and "usage" in r.stdout.lower(), r.stderr[-600:]
+
+
+def _sheet(bump):
+    """Triangles and exact normals of a shallow bowl plus bump(x, z)"""
+    import dots
+    x, z = np.meshgrid(np.linspace(-.3, .3, 181), np.linspace(-.2, .2, 121))
+    y = .1 * (1 - (x / .5) ** 2) - .05 * (z / .4) ** 2 + bump(x, z)
+    gz, gx = np.gradient(y, z[:, 0], x[0])
+    P, N = np.stack([x, y, z], -1).reshape(-1, 3), dots.unit(np.stack([-gx, np.ones_like(y), -gz], -1)).reshape(-1, 3)
+    a = (np.arange(180) + np.arange(120)[:, None] * 181).ravel()
+    F = np.concatenate([np.stack([a, a + 181, a + 1], 1), np.stack([a + 1, a + 181, a + 182], 1)])
+    d, n, at, mesh, pixel = dots.look(P[F], N[F], np.zeros(len(F), int), (.3, 1, .5), 500)
+    off = dots.wobble(dots.mirrored(d, n), mesh, pixel, 25)
+    return off, dots.worst(off, at, pixel)
+
+
+def test_the_reflection_test_sees_a_ripple_and_finds_a_dent():
+    calm, _ = _sheet(lambda x, z: 0 * x)
+    ripple, _ = _sheet(lambda x, z: .0001 * np.sin(x / .04 * 2 * np.pi))            # a tenth of a millimetre
+    _, places = _sheet(lambda x, z: -.0006 * np.exp(-((x - .1) ** 2 + z ** 2) / 2 / .015 ** 2))
+    assert np.nanpercentile(calm, 99) < .1 < .5 < np.sqrt(np.nanmean(ripple ** 2))
+    assert places[0][0] > 4 * places[1][0] and np.hypot(places[0][1][0] - .1, places[0][1][2]) < .025
+
+
+def test_a_clean_crease_is_not_called_a_wobble():
+    crease, _ = _sheet(lambda x, z: -.3 * np.abs(x))
+    assert np.isfinite(crease).mean() > .3 and np.nanpercentile(crease, 99) < .3
