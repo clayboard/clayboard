@@ -9,6 +9,9 @@ Two things in one free, open-source Claude Code plugin:
 Lessons from builds are plain text anyone can read, use and add to, so everyone's next part starts from what others
 already found out.
 
+**Credit: the way `/clayboard:make` works comes from [Kiln](https://github.com/elithril/blender-kiln) by Nicolas Dolphens**, a free, open-source (MIT)
+Blender skill for Claude. If you like what this does, go and star Kiln.
+
 The benchmark gives an AI coding agent (Claude Code, or OpenAI's
 Codex if you choose) a few reference pictures and the part's real sizes in millimetres, lets it build the part
 in Blender on your PC, then has blind AI judges grade the result against views the builder never saw. You get a score out of 10 per part and a
@@ -199,7 +202,9 @@ nothing on them. The scripts that run inside Blender or beside it (`plugin/clayb
 (`plugin/packs/real-v1/`) ships only links and fingerprints (CC0): its photos stay their owners' and are never
 copied into this repository. If a seller changes a picture, the fingerprint check refuses it.
 
-## Thanks
+## Credit
 
-The way `/clayboard:make` works (build in rounds, let someone fresh look, measure the exported file) was shaped by
-using [Kiln](https://github.com/elithril/blender-kiln) by Nicolas Dolphens. No Kiln code is in this repository.
+[Kiln](https://github.com/elithril/blender-kiln) by Nicolas Dolphens is where the way of working behind `/clayboard:make` comes from: build in
+rounds, let someone fresh look, measure the exported file. The first lessons were learned on parts built with Kiln.
+The measuring tools here are our own; no Kiln code is in this repository. Clayboard is not made or endorsed by Kiln's
+author.

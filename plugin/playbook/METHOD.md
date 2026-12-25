@@ -1,5 +1,7 @@
 # Method: a part from photos, measured
 
+The way of working comes from [Kiln](https://github.com/elithril/blender-kiln) by Nicolas Dolphens: build in rounds, a fresh look, measure the exported file.
+
 How `/clayboard:make` works. Metres, glTF Y-up, front +Z, left +X. Every size comes from a photo or from the user.
 
 ## 1. Understand it

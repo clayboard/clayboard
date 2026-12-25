@@ -1,5 +1,7 @@
 # Lessons
 
+The first lessons were learned on parts built with [Kiln](https://github.com/elithril/blender-kiln) by Nicolas Dolphens.
+
 Each one comes from a real build that went wrong and the fix that worked there. They are **candidates**: seen to help on the parts they came from, not yet proven by runs with and without them. A lesson is marked proven only after that test, and dropped if it does not help.
 
 ## Cameras and measuring
