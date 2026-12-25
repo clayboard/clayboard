@@ -10,7 +10,8 @@ import paths
 PLUGIN = paths.ROOT
 OPEN = PLUGIN.parent
 ROOT_VAR = "${CLAUDE_PLUGIN_ROOT}/clayboard/cli.py"
-COMMANDS = {"doctor": "doctor", "run": "run", "grade": "grade", "board": "board"}
+COMMANDS = {"doctor": "doctor", "run": "run", "grade": "grade", "board": "board",
+            "make": "kit", "lesson": "lesson"}
 
 
 def _json(p):

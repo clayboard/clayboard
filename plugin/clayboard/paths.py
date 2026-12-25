@@ -20,6 +20,8 @@ GRADER_JSON = HOME / "grader.json"                  # this PC's panel + calibrat
 HEAVY_LOCK = HOME / "heavy.lock"
 LOGS_DIR = HOME / "logs"
 EXPORTS_DIR = HOME / "exports"
+LESSONS_DIR = HOME / "lessons"                      # the person's own lessons, read by /clayboard:make
+PHOTO_KIT = TOOL_DIR / "photo_kit"                  # measuring tools for /clayboard:make
 try:
     BLENDER = settings.find_blender()               # None when not found: doctor says how to fix it
 except settings.SettingsBroken:

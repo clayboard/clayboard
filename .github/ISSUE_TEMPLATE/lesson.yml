@@ -1,0 +1,25 @@
+name: Share a lesson
+description: One thing that went wrong in a build, why, and the rule for next time. Text only.
+title: "Lesson: "
+labels: ["lesson"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        `/clayboard:lesson` writes this text for you and checks it for names and folder paths. **This form is public and is posted from your GitHub account.** No photos, no 3D files, no personal details, no scripts.
+  - type: textarea
+    id: lesson
+    attributes:
+      label: The lesson
+      description: Paste the text that `/clayboard:lesson` printed.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Before you send it
+      options:
+        - label: I may share this text, and I release it under CC0 (anyone may use it).
+          required: true
+        - label: It holds no photos, no copied text from others, and nothing private.
+          required: true

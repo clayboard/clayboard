@@ -39,8 +39,8 @@ answer and no photo licence problems. Packs built from real product photos are p
 **No, it doesn't train any model.** Clayboard itself changes no model and has no telemetry. (The AI tools it
 runs are a separate question: see "Does anything leave my PC?".)
 
-Today Clayboard **measures**. The part that will help AIs build better (below) is still being tested privately
-and is not in this release.
+Clayboard **measures** (the benchmark) and **helps you build** (`/clayboard:make`, with the first lessons). The lessons
+in this release are candidates: they fixed real builds, but runs with and without them have not been compared yet.
 
 ## How do AI companies normally make 3D get better? How is this different?
 
@@ -50,7 +50,7 @@ and is not in this release.
 | Where the data comes from | Public data, licensed data, and (if you allow it) your chats. Anthropic uses Free, Pro and Max chats and Claude Code sessions for training **only if you turn that setting on** (since Aug 2025) | Only the runs and builds you choose to share |
 | How long until you benefit | The next model release, often months | The next run |
 | Can you see what changed? | No | Yes: every lesson is plain text you can read |
-| Is it proven to help? | The lab tests it internally | A lesson stays only if runs **with** it beat runs **without** it on parts nobody wrote lessons from, by more than normal run-to-run variation. Lessons that don't help are dropped, with the reason kept |
+| Is it proven to help? | The lab tests it internally | Not yet. The rule: a lesson is marked proven only if runs **with** it beat runs **without** it on parts nobody wrote lessons from, by more than normal run-to-run variation. Lessons that don't help are dropped, with the reason kept. Until then it says "candidate" |
 | Works with which AI | That lab's model | Any builder: the same playbook can be tested on Claude, GPT or the next model |
 
 **Is it better than lab training?** It does a different job. Training raises what a model *can* do. A playbook
@@ -144,4 +144,4 @@ method actually made the parts better, instead of guessing from one nice-looking
 - Windows only; Blender 5.0 exactly
 - AI judges, not people
 - Scores from two different PCs aren't strictly comparable yet
-- The playbook (lessons, methods) isn't in this release; it ships only once a lesson is proven
+- Proof that the lessons help: they are in this release as candidates, clearly marked

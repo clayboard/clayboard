@@ -1,8 +1,15 @@
-# Clayboard: an open benchmark for AI 3D modeling in Blender
+# Clayboard: build real 3D parts from photos with AI, and measure how good they are
 
-A test for one question: **how well can an AI build a real 3D part from pictures and exact sizes?**
+Two things in one free, open-source Claude Code plugin:
 
-Clayboard is a free, open-source Claude Code plugin. It gives an AI coding agent (Claude Code, or OpenAI's
+- **Make.** `/clayboard:make` turns your photos and one real size into a 3D part in Blender. Claude measures the
+  photos instead of guessing, and checks the finished file before you get it.
+- **Measure.** The benchmark: **how well can an AI build a real 3D part from pictures and exact sizes?**
+
+Lessons from builds are plain text anyone can read, use and add to, so everyone's next part starts from what others
+already found out.
+
+The benchmark gives an AI coding agent (Claude Code, or OpenAI's
 Codex if you choose) a few reference pictures and the part's real sizes in millimetres, lets it build the part
 in Blender on your PC, then has blind AI judges grade the result against views the builder never saw. You get a score out of 10 per part and a
 page that shows every run.
@@ -17,7 +24,7 @@ claude plugin marketplace add clayboard/clayboard
 claude plugin install clayboard@clayboard
 ```
 
-Then in Claude Code: `/clayboard:doctor`, `/clayboard:run`, `/clayboard:grade`. Details below.
+Then in Claude Code: `/clayboard:doctor` once, and `/clayboard:make` to build a part. For the benchmark: `/clayboard:run`, `/clayboard:grade`. Details below.
 
 ## What you need
 
@@ -56,6 +63,8 @@ its own folder), and a one-time check of the judges.
 | Type | What happens |
 |---|---|
 | `/clayboard:doctor` | Checks this PC. Every problem comes with its fix. |
+| `/clayboard:make` | Builds a part from your photos, here in the chat. |
+| `/clayboard:lesson` | Keeps what went wrong and what fixed it, so your next build starts smarter. |
 | `/clayboard:run` | Tells you what a run uses, asks, then builds in the background. |
 | `/clayboard:grade` | Blind judges grade a finished run. |
 | `/clayboard:board` | Opens the scoreboard page. |
@@ -63,6 +72,32 @@ its own folder), and a one-time check of the judges.
 A build or a check of the judges runs in the background. To see how it is doing, ask Claude ("how is the bench
 run doing?"): it shows the job's last lines (the `status` command). You can ask for other things the same way
 ("export my last run").
+
+## Make a part
+
+Put photos of the part in a folder, from several sides, and know at least one real size. Then:
+
+```
+/clayboard:make a side mirror cover, photos in ./mirror, it is 212 mm wide
+```
+
+It works in your ordinary Claude Code chat: no second Claude is started in the background. It solves where each photo was taken from,
+measures the edges in 3D, builds the surfaces from those numbers, then checks the exported file, each opening, and one
+photo it kept aside. Expect 30 minutes to an hour for a detailed part, and a good share of a usage window. The method
+is in [`METHOD.md`](plugin/playbook/METHOD.md).
+
+Use photos you took or are allowed to use. If the part copies someone's product, selling it is a question for you to
+check first: designs and brand names can be protected.
+
+## Lessons: how it gets better for everyone
+
+[`LESSONS.md`](plugin/playbook/LESSONS.md) is what builds have taught so far. `/clayboard:lesson` adds yours on your own
+PC. Sharing is a separate step you take yourself, with the
+[lesson form](https://github.com/clayboard/clayboard/issues/new?template=lesson.yml): text only, no photos, no 3D
+files. Shared lessons are CC0 (anyone may use them), are read by a person before they are added, and are never run
+as code. They improve the instructions an AI reads; Clayboard trains no model with them.
+
+These lessons are **not proven yet**. They helped on the parts they came from. Each still has to beat runs without it.
 
 ## What it uses of your subscription
 
@@ -82,6 +117,7 @@ account; a Codex signed in with an API key is not used, because it would bill pe
 
 | Step | Use |
 |---|---|
+| Making a part (`/clayboard:make`) | an ordinary, long chat |
 | Checking the judges (once per PC) | about 8 judge calls |
 | Building one part | up to 60 turns and 45 minutes of the builder model |
 | Grading a run | 4 judge calls per part, plus 4 for a control check |
@@ -156,8 +192,14 @@ Your runs stay in `.clayboard` in your user folder until you delete that folder.
 
 ## Licence
 
-Apache License 2.0, see `LICENSE`. The scripts that run inside Blender (`plugin/clayboard/blender/` and
-`plugin/clayboard/method_scripts/`) may also be used under the GNU GPL, version 3 or later. The starter exam pack
+Apache License 2.0, see `LICENSE`. The lessons (`plugin/playbook/LESSONS.md`) are CC0. The parts you make are yours; Clayboard claims
+nothing on them. The scripts that run inside Blender or beside it (`plugin/clayboard/blender/`,
+`plugin/clayboard/method_scripts/` and `plugin/clayboard/photo_kit/`) may also be used under the GNU GPL, version 3 or later. The starter exam pack
 (`plugin/packs/starter-v1/`) was made entirely by this project's own scripts and is CC0. The real-parts pack
 (`plugin/packs/real-v1/`) ships only links and fingerprints (CC0): its photos stay their owners' and are never
 copied into this repository. If a seller changes a picture, the fingerprint check refuses it.
+
+## Thanks
+
+The way `/clayboard:make` works (build in rounds, let someone fresh look, measure the exported file) was shaped by
+using [Kiln](https://github.com/elithril/blender-kiln) by Nicolas Dolphens. No Kiln code is in this repository.

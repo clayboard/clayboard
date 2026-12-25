@@ -22,6 +22,8 @@ One program does everything: `py "${CLAUDE_PLUGIN_ROOT}/clayboard/cli.py" <comma
 | Grade a run (after a yes) | `py "${CLAUDE_PLUGIN_ROOT}/clayboard/cli.py" grade RUN_ID --detach` |
 | Scoreboard page (it opens in the browser by itself; same as `/clayboard:board`) | `py "${CLAUDE_PLUGIN_ROOT}/clayboard/cli.py" board --open` |
 | A zip of one run to share | `py "${CLAUDE_PLUGIN_ROOT}/clayboard/cli.py" export RUN_ID` |
+| Build a part from their own photos (not an exam: use `/clayboard:make`, whose tools are these) | `py "${CLAUDE_PLUGIN_ROOT}/clayboard/cli.py" kit` |
+| Lessons saved on this PC (`/clayboard:lesson` adds one) | `py "${CLAUDE_PLUGIN_ROOT}/clayboard/cli.py" lesson list` |
 | Which exam packs are here | `py "${CLAUDE_PLUGIN_ROOT}/clayboard/cli.py" packs` |
 
 ## Rules

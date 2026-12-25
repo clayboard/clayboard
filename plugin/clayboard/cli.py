@@ -11,6 +11,8 @@ where nothing is installed yet.
   board [--open]                          write the scoreboard page and say where it is (--open: show it too)
   export RUN [--with-logs]                a zip of one run with this PC's identity removed (nothing is uploaded)
   packs [list | fetch P]
+  kit [TOOL ...]                          the measuring tools /clayboard:make uses (kit alone lists them)
+  lesson [list | add FILE]                lessons kept on this PC (nothing is uploaded)
 
 calibrate, run and grade take --detach: the checks run first, then the job continues in the background and this
 command returns at once. A build can take 45 minutes per part; shells and tool calls give up long before that.
@@ -407,6 +409,52 @@ def cmd_packs(a) -> int:
         raise Refused(str(e)) from e
 
 
+KIT_BLENDER = ("render", "assemble")        # these run inside Blender, without a window
+KIT_IMPORT = ("surf", "cdt")                # imported by a build script, not run
+
+
+def cmd_kit(a) -> int:
+    """Run one measuring tool in the person's own folder. No AI is called."""
+    tools = {p.stem: p for p in sorted(paths.PHOTO_KIT.glob("*.py"))}
+    if a.tool in (None, "list"):
+        for name, p in tools.items():
+            doc = p.read_text(encoding="utf-8").split('"""', 2)[1].strip().splitlines()[0]
+            print(f"{name:10s} {'(import it) ' if name in KIT_IMPORT else ''}{doc}")
+        return 0
+    if a.tool == "where":
+        print(paths.PHOTO_KIT)
+        return 0
+    if a.tool not in tools:
+        raise Refused(f"no tool named {a.tool}; there are: {', '.join(tools)}")
+    if a.tool in KIT_IMPORT:
+        raise Refused(f"{a.tool} is imported by a build script, from the folder that `kit where` prints")
+    if a.tool not in KIT_BLENDER:
+        import numpy  # noqa: F401  (missing: main() says to run setup)
+        return subprocess.call([sys.executable, str(tools[a.tool]), *a.args])
+    if not paths.BLENDER:
+        raise Refused("Blender was not found; /clayboard:doctor says how to fix it")
+    return subprocess.call([str(paths.BLENDER), "-b", "--factory-startup", "--python-exit-code", "1", "--python",
+                            str(tools[a.tool]), "--", *a.args])
+
+
+def cmd_lesson(a) -> int:
+    import lessons
+    if a.action == "list":
+        files = lessons.saved(paths.LESSONS_DIR)
+        for f in files:
+            print(f.read_text(encoding="utf-8"))
+        print(f"{len(files)} lesson(s) of your own, in {paths.LESSONS_DIR}")
+        return 0
+    if not a.file:
+        raise Refused("lesson add needs a file")
+    try:
+        out, words = lessons.add(a.file, paths.LESSONS_DIR)
+    except lessons.LessonRefused as e:
+        raise Refused(str(e)) from e
+    print(f"{words}\nSaved on this PC: {out}\nNothing was sent. To share it, paste the text above here yourself: {lessons.FORM}")
+    return 0
+
+
 def parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="clayboard", description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="command", required=True)
@@ -446,6 +494,12 @@ def parser() -> argparse.ArgumentParser:
     p = add("packs")
     p.add_argument("action", nargs="?", default="list", choices=("list", "fetch"))
     p.add_argument("pack_id", nargs="?")
+    p = add("kit")
+    p.add_argument("tool", nargs="?")
+    p.add_argument("args", nargs=argparse.REMAINDER)
+    p = add("lesson")
+    p.add_argument("action", nargs="?", default="list", choices=("list", "add"))
+    p.add_argument("file", nargs="?")
     return ap
 
 
