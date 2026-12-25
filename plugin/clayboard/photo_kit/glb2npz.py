@@ -110,9 +110,21 @@ def read_meshes(path, only=None, skip=()):
     return {k: m for k, m in out.items() if (not only or k in only) and k not in skip}
 
 
+def one_number(Q):
+    """Rows of whole numbers as one number per row, so that sorting millions of them takes a second, not minutes"""
+    Q = Q - Q.min(0)
+    span = [int(s) for s in Q.max(0) + 1]
+    if np.prod([float(s) for s in span]) > 2 ** 62:
+        return np.unique(Q, axis=0, return_inverse=True)[1].ravel()
+    key = np.zeros(len(Q), np.int64)
+    for k, s in enumerate(span):
+        key = key * s + Q[:, k]
+    return key
+
+
 def weld(v, f, grid=1e-5):
     """Join vertices at the same place (exports split them at sharp edges and UV seams)"""
-    _, first, back = np.unique(np.round(v / grid).astype(np.int64), axis=0, return_index=True, return_inverse=True)
+    _, first, back = np.unique(one_number(np.round(v / grid).astype(np.int64)), return_index=True, return_inverse=True)
     return v[first], back.ravel()[f]
 
 

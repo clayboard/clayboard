@@ -11,11 +11,14 @@ an edge, or too narrow to judge. A soft bend made on purpose is also warm: compa
 Prints the wobble per view and the worst places [x, y, z] in metres. Compare the numbers with the last version of the part.
 
 --view   directions you look from: named (front rear left right top front-left ...) or x,y,z
---wave   mm; waves up to about this long count as wobble (default 25; about a tenth of the panel is sensible)
+--wave   mm; waves up to about this long count as wobble (default 25, right for a car panel; 10 for something
+         the size of a helmet, or tight curves made on purpose turn red as well)
 Uses the normals stored in the file, so it judges what a viewer will show. No graphics card needed.
 """
 import argparse
 import os
+import re
+import sys
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -135,7 +138,8 @@ if __name__ == '__main__':
     ap.add_argument('--spacing', type=float, default=8, help='degrees between dots')
     ap.add_argument('--size', type=int, default=900)
     ap.add_argument('--wave', type=float, default=25)
-    a = ap.parse_args()
+    # a direction may start with a minus sign; without the space it would be taken for an option
+    a = ap.parse_args([' ' + q if re.match(r'-[\d.]', q) else q for q in sys.argv[1:]])
     parts, rows = read(a.file, a.mesh), []
     for name in a.view:
         d, n, at, mesh, pixel = look(*parts, NAMED[name] if name in NAMED else [float(q) for q in name.split(',')], a.size)

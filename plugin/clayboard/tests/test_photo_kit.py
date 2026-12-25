@@ -127,3 +127,20 @@ def test_the_reflection_test_sees_a_ripple_and_finds_a_dent():
 def test_a_clean_crease_is_not_called_a_wobble():
     crease, _ = _sheet(lambda x, z: -.3 * np.abs(x))
     assert np.isfinite(crease).mean() > .3 and np.nanpercentile(crease, 99) < .3
+
+
+def test_a_texture_torn_at_the_seam_is_named_and_does_not_hang_the_check():
+    """A tube whose last column of faces runs back over the whole picture instead of on past its edge"""
+    import verify
+    rows, cols = 400, 200
+    a = np.arange(cols + 1) / cols
+    u, v = np.meshgrid(a, np.linspace(0, .9, rows + 1))
+    P = np.stack([np.cos(u * 2 * np.pi) * .1, v, np.sin(u * 2 * np.pi) * .1], -1).reshape(-1, 3)
+    UV = np.stack([u, v], -1)
+    k = (np.arange(cols) + np.arange(rows)[:, None] * (cols + 1)).ravel()
+    F = np.concatenate([np.stack([k, k + cols + 1, k + 1], 1), np.stack([k + 1, k + cols + 1, k + cols + 2], 1)])
+    T = P[F]
+    area = np.linalg.norm(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]), axis=1) / 2
+    assert verify.uv_faults(UV.reshape(-1, 2)[F], area)[3] == 0
+    UV[:, -1, 0] = 0
+    assert verify.uv_faults(UV.reshape(-1, 2)[F], area)[3] == 2 * rows

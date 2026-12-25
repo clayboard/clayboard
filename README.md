@@ -29,6 +29,37 @@ claude plugin install clayboard@clayboard
 
 Then in Claude Code: `/clayboard:doctor` once, and `/clayboard:make` to build a part. For the benchmark: `/clayboard:run`, `/clayboard:grade`. Details below.
 
+## The same prompt, with and without Clayboard
+
+Three museum pieces, each built twice from the same words, the same photos and the same 60 minute limit, by Claude Opus 5.6 on
+medium effort. One try each, nothing picked or repaired afterwards. Three blind AI judges scored every pair without knowing
+which was which; one view in each comparison comes from a photo that neither builder was given.
+
+| Object | Without | With | The judges |
+|---|---|---|---|
+| Knight's helmet, about 1490-1500 | 5.3 | **7.0** | with Clayboard, clearly (3 of 3) |
+| Jewelled tower clock, about 1913 | 6.3 | **6.8** | with Clayboard, slightly (3 of 3) |
+| Bronze cat, 1150-1200 | **6.7** | 6.2 | without Clayboard, slightly (3 of 3) |
+
+Scores are out of 10. So it won two and lost one. Three objects with one try each are examples, not proof, and the builds with
+Clayboard took 1 to 12 minutes longer. None of the six would pass for the real thing yet.
+
+![The helmet: photo, without, with](docs/compare/helmet.jpg)
+
+**The reflection test.** The same two helmets as black mirrors in a black room full of white dots (`dots`, one of the tools
+`/clayboard:make` uses). Calm rows mean a clean surface; dots that smear or zigzag show dents and ripples you would
+miss in a normal picture. Seen from the front, the reflection strays 1.6 degrees without Clayboard and 0.8 with it.
+
+![The reflection test on both helmets](docs/compare/dots.jpg)
+
+![The clock: photo, without, with](docs/compare/clock.jpg)
+
+![The cat: photo, without, with](docs/compare/cat.jpg)
+
+Photos: The Cleveland Museum of Art, Open Access (CC0):
+[helmet](https://www.clevelandart.org/art/2014.393), [clock](https://www.clevelandart.org/art/1966.477),
+[cat](https://www.clevelandart.org/art/1948.308). The museum has nothing to do with Clayboard.
+
 ## What you need
 
 - Windows 10 or 11, 16 GB of memory (4 GB free while it runs), 5 GB of free disk space
