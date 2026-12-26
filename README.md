@@ -6,7 +6,8 @@ measure the edges, build the part in Blender, and check the finished file before
 ![A knight's helmet: the museum photo, built without Clayboard, built with Clayboard](docs/compare/helmet.jpg)
 
 *Same words, same photos, same model, one try each. Three blind AI judges: 5.3 without, 7.0 with. It does not always win:
-[see all three comparisons](#the-same-prompt-with-and-without-clayboard), including the one it lost.*
+[see all three comparisons](#the-same-prompt-with-and-without-clayboard), including the one it lost, and
+[three more built by OpenAI's Astra](#the-same-test-with-another-ai-astra).*
 
 ```
 claude plugin marketplace add clayboard/clayboard
@@ -93,6 +94,34 @@ miss in a normal picture. Seen from the front, the reflection strays 1.6 degrees
 Photos: The Cleveland Museum of Art, Open Access (CC0):
 [helmet](https://www.clevelandart.org/art/2014.393), [clock](https://www.clevelandart.org/art/1966.477),
 [cat](https://www.clevelandart.org/art/1948.308). The museum has nothing to do with Clayboard.
+
+## The same test with another AI: Astra
+
+Does it only help Claude? We gave OpenAI's gpt-6.3-astra (low effort, in the Codex command-line tool) three other museum pieces, each
+built twice: once with the job and the photos alone, once with Clayboard's instructions and measuring tools added. The rules were the
+same as above: one try each, 60 minutes at most, nothing repaired, three blind AI judges, one view from a photo neither builder was given.
+
+| Object | Astra alone | Astra with Clayboard | The judges |
+|---|---|---|---|
+| Porcelain hen, about 1755 | 3.7 | **5.7** | with Clayboard, clearly (3 of 3) |
+| Gilded incense burner, 1150-1175 | 6.3 | **6.7** | with Clayboard, slightly (3 of 3) |
+| Silver raft cup, 1300s-1400s | 5.0 | 5.0 | a tie (2 of 3 slightly preferred Astra alone) |
+
+So two wins and a tie. The builds with Clayboard used about half as many tokens again and took 49 minutes in total instead of 33. It did not
+make everything better: the hen's eye got lost, and the burner has black strips the real one does not. These are different objects
+and different judging rounds from the Claude test above, so do not compare the scores of the two tables.
+
+For this test we handed Astra the instructions ourselves. `/clayboard:make` is a Claude Code command and does not run in Codex.
+
+![The hen: photo, Astra alone, Astra with Clayboard](docs/compare/astra-hen.jpg)
+
+![The incense burner: photo, Astra alone, Astra with Clayboard](docs/compare/astra-burner.jpg)
+
+![The raft cup: photo, Astra alone, Astra with Clayboard](docs/compare/astra-raft.jpg)
+
+Photos: The Cleveland Museum of Art, Open Access (CC0):
+[hen](https://www.clevelandart.org/art/1984.58), [incense burner](https://www.clevelandart.org/art/1926.555),
+[raft cup](https://www.clevelandart.org/art/1977.7).
 
 ## What you need
 
