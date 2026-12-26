@@ -64,6 +64,22 @@ which was which; one view in each comparison comes from a photo that neither bui
 Scores are out of 10. So it won two and lost one. Three objects with one try each are examples, not proof, and the builds with
 Clayboard took 1 to 12 minutes longer. None of the six would pass for the real thing yet.
 
+**The prompt, word for word.** Both helmet builders got exactly this. The clock and the cat had the same text with their own
+description and size.
+
+```text
+Build this object as a 3D model in Blender from the photos: a visored sallet: a knight's steel helmet from about 1490-1500, with a movable visor.
+
+- Photos: `photos/` (all of the same object, in different lighting). Real size: 21 x 25 x 42 cm overall (height x width x front-to-back depth).
+- Make it as close to the real object as you can: overall shape, proportions, every visible piece, the openings, the fine detail, and the materials.
+- Hand in `out/model.glb`: metres, glTF Y-up, front facing +Z, standing on y = 0. Give each material a sensible colour, metalness and roughness. Do not paste the photos on as textures. Under 60 MB.
+- You have one go, at most 60 minutes. Nobody can answer questions, so decide yourself.
+- Build it yourself with scripts. Do not download models or use an AI 3D generator.
+```
+
+Both also got the same short working rules, such as where to work and which programs to use. The only difference: one builder
+was also given Clayboard's instructions and measuring tools.
+
 **The reflection test.** The same two helmets as black mirrors in a black room full of white dots (`dots`, one of the tools
 `/clayboard:make` uses). Calm rows mean a clean surface; dots that smear or zigzag show dents and ripples you would
 miss in a normal picture. Seen from the front, the reflection strays 1.6 degrees without Clayboard and 0.8 with it.
