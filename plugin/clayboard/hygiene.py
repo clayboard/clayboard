@@ -14,7 +14,7 @@ def hygiene(glb) -> dict:
             continue                                   # points / lines carry no surface
         m = m.copy()
         m.merge_vertices(merge_tex=True, merge_norm=True)
-        solids += len(m.split(only_watertight=False))
+        solids += len(m.split(only_watertight=False, repair=False))
         open_edges += len(trimesh.grouping.group_rows(m.edges_sorted, require_count=1))
         triangles += len(m.faces)
     return {"solids": solids, "open_edges": open_edges, "triangles": triangles}
