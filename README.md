@@ -1,6 +1,6 @@
-# Clayboard: turn photos into a measured 3D part
+# Clayboard: a free Claude Code plugin that turns photos into a 3D model in Blender
 
-Give Claude a few photos of an object and one real size. Clayboard has it work out where each photo was taken from,
+Clayboard helps Claude with 3D modeling from photos. Give it a few photos of an object and one real size. It has Claude work out where each photo was taken from,
 measure the edges, build the part in Blender, and check the finished file before you get it.
 
 ![A knight's helmet: the museum photo, built without Clayboard, built with Clayboard](docs/compare/helmet.jpg)
