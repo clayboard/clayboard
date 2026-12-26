@@ -40,7 +40,8 @@ answer and no photo licence problems. Packs built from real product photos are p
 runs are a separate question: see "Does anything leave my PC?".)
 
 Clayboard **measures** (the benchmark) and **helps you build** (`/clayboard:make`, with the first lessons). The lessons
-in this release are candidates: they fixed real builds, but runs with and without them have not been compared yet.
+in this release are candidates: they fixed real builds, but none has been tested on its own yet. How that test works, and what has
+been tried and dropped, is in [the trials record](docs/LESSON-TESTS.md).
 
 ## How do AI companies normally make 3D get better? How is this different?
 
@@ -106,12 +107,14 @@ vents), they were left as they are. One person's ratings are a small check, not 
 
 ## Does anything leave my PC?
 
-Clayboard itself has no telemetry and uploads nothing. Three things do go out, and you should know them:
+Clayboard itself has no telemetry and uploads nothing by itself. Four things do go out, and you should know them:
 
 - **The AI tools.** Claude Code (and Codex, if you use it) send the exam pictures, the renders and the
   instructions to Anthropic (or OpenAI), the same as any use of those tools. Their own privacy settings apply,
   including whether that data may be used for training.
 - **Setup** downloads Python packages once (numpy, trimesh and a few others) from the normal Python package site.
+- **A lesson you choose to share.** After your yes, your browser opens a public GitHub form with that one text in it.
+  It is public once you press the submit button there.
 - **Your runs** leave only if you export one and send it yourself. The export removes your user name and home
   folder, and your PC name from the text files, and leaves out the exam pictures and the judges' written
   comments. It's saved as a zip on your PC: open it and check it before you send it.

@@ -13,6 +13,6 @@ Build the part the user describes, in this conversation, yourself. This command 
 3. **Build** following METHOD.md. Hold one photo back at the start and do not measure from it.
 4. **Check** following METHOD.md: the exported file, every opening, the held-back photo. At most two fix rounds.
 5. **Hand over** the GLB and one picture beside a photo. Name what is measured, what is inferred, and what no photo shows. Name the weakest spot honestly.
-6. **Keep what you learned.** If something went wrong and you found the cause, offer to save it with `/clayboard:lesson`. Never save or share it without a yes.
+6. **Keep what you learned.** If something went wrong and you found the cause, write it up as `/clayboard:lesson` says and ask its one question: save and share it, save it on this PC only, or no. Ask once per build, for the one lesson that would help other people most. Never save or share without a yes.
 
 Leave logos and brand lettering off unless the user asks and says they may use them. Do not open, read or use anything in the exam packs or in `~/.clayboard/runs` and `~/.clayboard/jobs`: those are for measuring, and a look would spoil the scores.

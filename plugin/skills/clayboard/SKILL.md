@@ -24,6 +24,8 @@ One program does everything: `py "${CLAUDE_PLUGIN_ROOT}/clayboard/cli.py" <comma
 | A zip of one run to share | `py "${CLAUDE_PLUGIN_ROOT}/clayboard/cli.py" export RUN_ID` |
 | Build a part from their own photos (not an exam: use `/clayboard:make`, whose tools are these) | `py "${CLAUDE_PLUGIN_ROOT}/clayboard/cli.py" kit` |
 | Lessons saved on this PC (`/clayboard:lesson` adds one) | `py "${CLAUDE_PLUGIN_ROOT}/clayboard/cli.py" lesson list` |
+| Share a saved lesson (only after a yes: it opens a public form with the text in it) | `py "${CLAUDE_PLUGIN_ROOT}/clayboard/cli.py" lesson share NAME` |
+| Test whether one lesson really helps (12 builds at most; ask first) | `py "${CLAUDE_PLUGIN_ROOT}/clayboard/cli.py" trial new FOLDER --lesson FILE --objects a,b,c,d,e,f`, then `trial verdict FOLDER` |
 | Which exam packs are here | `py "${CLAUDE_PLUGIN_ROOT}/clayboard/cli.py" packs` |
 
 ## Rules
@@ -34,7 +36,7 @@ One program does everything: `py "${CLAUDE_PLUGIN_ROOT}/clayboard/cli.py" <comma
 - **Jobs go to the background.** Always pass `--detach` to `calibrate`, `run` and `grade`: a build takes up to 45 minutes per part and a tool call does not last that long. Never wait in a loop; answer "is it done" with `status`.
 - **A paused job is not a failure.** When the subscription's limit is reached the job stops and says how to continue (`run --resume RUN_ID`, `calibrate --resume RUN_ID`). Say when to try again; do not retry on your own. The same holds when a job says a judge or the builder "could not sign in or connect": read out what the tool said (the words in quotes), have the user check that Claude Code answers in an ordinary chat, and continue with the same command only after that.
 - **It never costs money unless the user chooses that.** By default the program refuses to start a job while a Claude API key is set in the shell (it would bill per use). If it refuses for that reason, tell the user which variable to remove, and that they can instead choose to use their own key and be billed per use (`own-key on`). Never remove the variable for them, and never run `own-key on` unless they asked for it in their own words after hearing that it bills.
-- **Nothing leaves the PC.** No command uploads anything. `export` writes a zip under `~/.clayboard/exports` with the user's name, home folder and PC name removed, without the exam photos and without the judges' comments; sending it is the user's own step.
+- **Nothing leaves the PC without a yes.** No command uploads anything by itself. Sharing a lesson opens a GitHub form with that one text in it, and the user presses submit. `export` writes a zip under `~/.clayboard/exports` with the user's name, home folder and PC name removed, without the exam photos and without the judges' comments; sending it is the user's own step.
 - **`refused:` is an answer, not an error.** Read the reason to the user in plain words; `doctor` lists the fix for every cause.
 - **Do not help the builder.** Never open a run's job folder to "fix" a part, never show a builder the held-out photos or another run's files: the result would stop meaning anything.
 - **Do not change the bench.** When a step fails, never edit, replace or work around a file in the plugin folder, the judges' settings or `grader.json` to get past it, and never run its parts by hand with other options. Scores from a changed bench do not count, and the failure you hid is the thing its makers need to hear about. Tell the user exactly what failed (the command and its last lines) and stop there.

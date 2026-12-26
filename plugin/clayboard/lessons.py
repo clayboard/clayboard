@@ -1,4 +1,5 @@
-"""Lessons kept on this PC: short texts the next build reads. Nothing is sent anywhere.
+"""Lessons kept on this PC: short texts the next build reads. This file sends nothing: `form_link` only writes the address
+of a filled-in public form, and the person presses submit there.
 
 A lesson that carries a name, a folder path, a link, an email address or a script is refused, not cleaned up quietly:
 the person sees what was wrong and decides.
@@ -6,6 +7,7 @@ the person sees what was wrong and decides.
 import json
 import pathlib
 import re
+import urllib.parse
 
 import export
 
@@ -13,6 +15,9 @@ KINDS = ("lesson", "pitfall", "recipe", "tool-tip")
 FIELDS = (("happened", "What happened"), ("cause", "Why"), ("rule", "Rule for next time"), ("check", "How to notice it"))
 MAX_CHARS = 600
 FORM = "https://github.com/clayboard/clayboard/issues/new?template=lesson.yml"
+# Someone who is not signed in is sent through GitHub's sign-in page, which encodes the whole address a second time. What
+# counts is that second length: 5918 worked and 6970 gave an error (2026-12-25).
+LINK_MAX = 5800
 NOTICE = "Shared under CC0. For people and their AI tools to read; not offered as AI training data."
 PRIVATE = (("a link", r"https?://|www\."), ("an email address", r"[\w.+-]+@[\w-]+\.\w+"),
            ("a folder path", r"[A-Za-z]:[\\/]|(?<![\w/])/(?:home|Users|c|mnt)/|~[\\/]|\\\\\w"),
@@ -44,11 +49,9 @@ def check(card, pairs=None) -> dict:
         raise LessonRefused(f"unknown fields: {', '.join(map(str, extra))}")
     pairs = export.identity() if pairs is None else pairs
     for name, value in out.items():
-        for what, pattern in PRIVATE:
-            if re.search(pattern, value):
-                raise LessonRefused(f'"{name}" holds {what}; a lesson is plain text about the method')
-        if export.scrub_text(value, pairs) != value:
-            raise LessonRefused(f'"{name}" holds this PC\'s user name, home folder or PC name')
+        why = _private(value, pairs)
+        if why:
+            raise LessonRefused(f'"{name}" holds {why}; a lesson is plain text about the method')
     return out
 
 
@@ -74,6 +77,33 @@ def add(path, folder, pairs=None) -> tuple[pathlib.Path, str]:
         out, n = folder / f"{slug}-{n}.md", n + 1
     out.write_text(text(card), encoding="utf-8", newline="\n")
     return out, text(card)
+
+
+def _private(value, pairs):
+    """What makes this text unfit to share, in plain words, or None."""
+    for what, pattern in PRIVATE:
+        if re.search(pattern, value):
+            return what
+    return "this PC's user name, home folder or PC name" if export.scrub_text(value, pairs) != value else None
+
+
+def find(name, folder) -> pathlib.Path:
+    """One saved lesson by its file name, with or without .md. Never a file outside the lessons folder."""
+    for f in saved(folder):
+        if pathlib.PurePath(str(name)).name in (f.name, f.stem):
+            return f
+    raise LessonRefused(f"no saved lesson called {name}; `lesson list` shows them")
+
+
+def form_link(words, pairs=None) -> tuple[str, bool]:
+    """(address, filled in?). The text is checked again here: a saved file may have been edited by hand."""
+    why = _private(words, export.identity() if pairs is None else pairs)
+    if why:
+        raise LessonRefused(f"the lesson holds {why}; a lesson is plain text about the method")
+    title = words.partition("\n")[0].lstrip("# ").strip()
+    link = FORM + "&" + urllib.parse.urlencode({"title": f"Lesson: {title}", "lesson": words.strip()},
+                                               quote_via=urllib.parse.quote)
+    return (link, True) if len(urllib.parse.quote(link, safe="")) <= LINK_MAX else (FORM, False)
 
 
 def saved(folder) -> list[pathlib.Path]:

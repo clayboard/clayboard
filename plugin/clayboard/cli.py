@@ -12,7 +12,8 @@ where nothing is installed yet.
   export RUN [--with-logs]                a zip of one run with this PC's identity removed (nothing is uploaded)
   packs [list | fetch P]
   kit [TOOL ...]                          the measuring tools /clayboard:make uses (kit alone lists them)
-  lesson [list | add FILE]                lessons kept on this PC (nothing is uploaded)
+  lesson [list | add FILE [--share] | share NAME]   lessons kept on this PC; sharing opens a filled-in public form
+  trial new FOLDER --lesson FILE --objects a,b,c,d,e,f   |   trial verdict FOLDER      does one lesson really help?
 
 calibrate, run and grade take --detach: the checks run first, then the job continues in the background and this
 command returns at once. A build can take 45 minutes per part; shells and tool calls give up long before that.
@@ -446,12 +447,43 @@ def cmd_lesson(a) -> int:
         print(f"{len(files)} lesson(s) of your own, in {paths.LESSONS_DIR}")
         return 0
     if not a.file:
-        raise Refused("lesson add needs a file")
+        raise Refused(f"lesson {a.action} needs a {'file' if a.action == 'add' else 'name'}")
     try:
-        out, words = lessons.add(a.file, paths.LESSONS_DIR)
+        if a.action == "add":
+            out, words = lessons.add(a.file, paths.LESSONS_DIR)
+            print(f"{words}\nSaved on this PC: {out}")
+        else:
+            words = lessons.find(a.file, paths.LESSONS_DIR).read_text(encoding="utf-8")
+            print(words)
+        if a.action == "add" and not a.share:
+            print("Nothing was sent.")
+            return 0
+        link, filled = lessons.form_link(words)
     except lessons.LessonRefused as e:
         raise Refused(str(e)) from e
-    print(f"{words}\nSaved on this PC: {out}\nNothing was sent. To share it, paste the text above here yourself: {lessons.FORM}")
+    print("The form opens with this text filled in." if filled else "The text is too long for a filled-in form: paste it there.")
+    print("It becomes public only when you press the submit button there.")
+    print(f"If no page opened, use this address: {link}" if open_link(link) else f"Open this address: {link}")
+    return 0
+
+
+def open_link(link) -> bool:
+    import webbrowser
+    try:
+        return bool(webbrowser.open(link))
+    except (OSError, webbrowser.Error):
+        return False
+
+
+def cmd_trial(a) -> int:
+    import trial
+    try:
+        if a.action == "new":
+            print(trial.new(a.folder, a.lesson, [o.strip() for o in (a.objects or "").split(",") if o.strip()]))
+        else:
+            print(trial.verdict(a.folder))
+    except trial.TrialRefused as e:
+        raise Refused(str(e)) from e
     return 0
 
 
@@ -498,8 +530,14 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("tool", nargs="?")
     p.add_argument("args", nargs=argparse.REMAINDER)
     p = add("lesson")
-    p.add_argument("action", nargs="?", default="list", choices=("list", "add"))
-    p.add_argument("file", nargs="?")
+    p.add_argument("action", nargs="?", default="list", choices=("list", "add", "share"))
+    p.add_argument("file", nargs="?", help="add: the lesson's JSON file; share: the name of a saved lesson")
+    p.add_argument("--share", action="store_true", help="with add: also open the filled-in public form")
+    p = add("trial")
+    p.add_argument("action", choices=("new", "verdict"))
+    p.add_argument("folder")
+    p.add_argument("--lesson", help="a saved lesson (.md) or its JSON file")
+    p.add_argument("--objects", help="six short names, separated by commas")
     return ap
 
 

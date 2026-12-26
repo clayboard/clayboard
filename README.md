@@ -1,33 +1,53 @@
-# Clayboard: build real 3D parts from photos with AI, and measure how good they are
+# Clayboard: turn photos into a measured 3D part
 
-Two things in one free, open-source Claude Code plugin:
+Give Claude a few photos of an object and one real size. Clayboard has it work out where each photo was taken from,
+measure the edges, build the part in Blender, and check the finished file before you get it.
 
-- **Make.** `/clayboard:make` turns your photos and one real size into a 3D part in Blender. Claude measures the
-  photos instead of guessing, and checks the finished file before you get it.
-- **Measure.** The benchmark: **how well can an AI build a real 3D part from pictures and exact sizes?**
+![A knight's helmet: the museum photo, built without Clayboard, built with Clayboard](docs/compare/helmet.jpg)
 
-Lessons from builds are plain text anyone can read, use and add to, so everyone's next part starts from what others
-already found out.
-
-**Credit: the way `/clayboard:make` works comes from [Kiln](https://github.com/elithril/blender-kiln) by Nicolas Dolphens**, a free, open-source (MIT)
-Blender skill for Claude. If you like what this does, go and star Kiln.
-
-The benchmark gives an AI coding agent (Claude Code, or OpenAI's
-Codex if you choose) a few reference pictures and the part's real sizes in millimetres, lets it build the part
-in Blender on your PC, then has blind AI judges grade the result against views the builder never saw. You get a score out of 10 per part and a
-page that shows every run.
-
-It runs on your own PC and your own Claude subscription. It is free. Clayboard itself has no telemetry and uploads
-nothing; see [the FAQ](FAQ.md) for exactly what the AI tools send.
-
-> First public version. Windows only.
+*Same words, same photos, same model, one try each. Three blind AI judges: 5.3 without, 7.0 with. It does not always win:
+[see all three comparisons](#the-same-prompt-with-and-without-clayboard), including the one it lost.*
 
 ```
 claude plugin marketplace add clayboard/clayboard
+```
+
+```
 claude plugin install clayboard@clayboard
 ```
 
-Then in Claude Code: `/clayboard:doctor` once, and `/clayboard:make` to build a part. For the benchmark: `/clayboard:run`, `/clayboard:grade`. Details below.
+Open a new Claude Code session, run `/clayboard:doctor` once, then:
+
+```
+/clayboard:make a side mirror cover, photos in ./mirror, it is 212 mm wide
+```
+
+Free and open source. Windows only for now, with Blender 5.0 and your own Claude subscription. A detailed part takes
+30 minutes to an hour and a good share of a usage window.
+
+**Credit: the way `/clayboard:make` works comes from [Kiln](https://github.com/elithril/blender-kiln) by Nicolas Dolphens**,
+a free, open-source (MIT) Blender skill for Claude. If you like what this does, go and star Kiln.
+
+## What is in it
+
+- **Make** builds a part from your photos, in your ordinary Claude Code chat.
+- **The reflection test** turns the part into a black mirror in a room of white dots, so dents and ripples show up that a
+  normal picture hides.
+- **Lessons** are short notes on what went wrong and what fixed it. Share one with a press of a button, and after it is
+  checked it can help everyone's next build. Yours stay on your PC unless you say yes.
+- **The benchmark** has an AI build set parts from pictures and exact sizes, then blind AI judges score them out of 10.
+
+## Clayboard or Kiln?
+
+Kiln does more: it also builds from a written description, animates characters, and has a local page for viewing and
+fixing models. It publishes its own measurements too. Clayboard is narrower. It is for single objects where the size and
+the surface matter. It adds the dot reflection test, shared lessons, and a benchmark you can run on your own PC. We have
+not tested the two against each other.
+
+## Help make it better
+
+The most useful thing you can send is what went wrong in a build. When a build taught something, Claude asks whether to
+share it. Say yes and the form opens already filled in. You read it and press submit. Text only: photos and 3D files are never sent.
 
 ## The same prompt, with and without Clayboard
 
@@ -43,8 +63,6 @@ which was which; one view in each comparison comes from a photo that neither bui
 
 Scores are out of 10. So it won two and lost one. Three objects with one try each are examples, not proof, and the builds with
 Clayboard took 1 to 12 minutes longer. None of the six would pass for the real thing yet.
-
-![The helmet: photo, without, with](docs/compare/helmet.jpg)
 
 **The reflection test.** The same two helmets as black mirrors in a black room full of white dots (`dots`, one of the tools
 `/clayboard:make` uses). Calm rows mean a clean surface; dots that smear or zigzag show dents and ripples you would
@@ -125,13 +143,25 @@ check first: designs and brand names can be protected.
 
 ## Lessons: how it gets better for everyone
 
-[`LESSONS.md`](plugin/playbook/LESSONS.md) is what builds have taught so far. `/clayboard:lesson` adds yours on your own
-PC. Sharing is a separate step you take yourself, with the
-[lesson form](https://github.com/clayboard/clayboard/issues/new?template=lesson.yml): text only, no photos, no 3D
-files. Shared lessons are CC0 (anyone may use them), are read by a person before they are added, and are never run
-as code. They improve the instructions an AI reads; Clayboard trains no model with them.
+1. A build goes wrong and Claude finds out why. It writes that down in a few lines, and your next build reads them.
+2. If you say yes to sharing, your browser opens a [public form](https://github.com/clayboard/clayboard/issues/new?template=lesson.yml)
+   with the text in it. It goes out from your own GitHub account when you press submit, under CC0 (anyone may use it).
+3. A person reads it. It is never run as code, and Clayboard trains no model with it.
+4. If it is useful, it goes into [`LESSONS.md`](plugin/playbook/LESSONS.md), marked as a candidate, and everyone gets it with
+   the next update.
+5. It counts as proven only after [a fair test with and without it](docs/LESSON-TESTS.md). None has passed that yet, and eight we tried
+   together made builds worse, so they were dropped.
 
-These lessons are **not proven yet**. They helped on the parts they came from. Each still has to beat runs without it.
+**Get the newest lessons.** Claude Code does not update plugins like this one by itself unless you turn that on. Type
+`/plugin`, open Marketplaces, pick clayboard and turn on auto-update. Or update by hand:
+
+```
+claude plugin marketplace update clayboard
+```
+
+```
+claude plugin update clayboard@clayboard
+```
 
 ## What it uses of your subscription
 
@@ -178,8 +208,9 @@ Clayboard is an independent project and is not made by or endorsed by Anthropic.
 
 ## What stays on your PC
 
-Everything. Runs, pictures, logs and scores live in `.clayboard` in your user folder. No command uploads
-anything. If you want to share a result, `export` writes a zip with your user name, home folder and PC name
+Everything Clayboard makes. Claude still sees your photos, as in any Claude chat; see [the FAQ](FAQ.md) for what the AI tools
+send. Clayboard has no telemetry. Runs, pictures, logs and scores live in `.clayboard` in your user folder. No command uploads
+anything by itself; a lesson goes out only after your yes. If you want to share a result, `export` writes a zip with your user name, home folder and PC name
 removed, without the exam photos and without the judges' comments. Sending it is your own step.
 To put it on the public [results board](https://clayboard.github.io/clayboard-results/), open a pull
 request that adds the zip to `runs/` in [clayboard-results](https://github.com/clayboard/clayboard-results).
