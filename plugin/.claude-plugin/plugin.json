@@ -1,6 +1,6 @@
 {
   "name": "clayboard",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Turn photos and one real size into a 3D part in Blender, measured from the photos and checked before you get it. Also an open benchmark with blind AI judges. Runs on your PC and your own Claude subscription.",
   "author": { "name": "Clayboard" },
   "license": "Apache-2.0"

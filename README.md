@@ -253,8 +253,8 @@ Clayboard is an independent project and is not made by or endorsed by Anthropic.
 
 ## What stays on your PC
 
-Everything Clayboard makes. Claude still sees your photos, as in any Claude chat; see [the FAQ](FAQ.md) for what the AI tools
-send. Clayboard has no telemetry. Runs, pictures, logs and scores live in `.clayboard` in your user folder. No command uploads
+Everything Clayboard makes. Claude still sees your photos, as in any Claude chat; see [the FAQ](FAQ.md) and the
+[privacy page](PRIVACY.md) for what is sent. Clayboard has no telemetry. Runs, pictures, logs and scores live in `.clayboard` in your user folder. No command uploads
 anything by itself; a lesson goes out only after your yes. If you want to share a result, `export` writes a zip with your user name, home folder and PC name
 removed, without the exam photos and without the judges' comments. Sending it is your own step.
 To put it on the public [results board](https://clayboard.github.io/clayboard-results/), open a pull
