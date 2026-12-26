@@ -5,9 +5,10 @@ measure the edges, build the part in Blender, and check the finished file before
 
 ![A knight's helmet: the museum photo, built without Clayboard, built with Clayboard](docs/compare/helmet.jpg)
 
-*Same words, same photos, same model, one try each. Three blind AI judges: 5.3 without, 7.0 with. It does not always win:
-[see all three comparisons](#the-same-prompt-with-and-without-clayboard), including the one it lost, and
-[three more built by OpenAI's Astra](#the-same-test-with-another-ai-astra).*
+*Same words, same photos, same model, one try each. Three blind AI judges: 5.3 without, 7.0 with. This is one of its best results. Over
+all 12 comparisons so far it won six, tied two and lost four, and on the hardest objects it lost more often than it won:
+[the first three](#the-same-prompt-with-and-without-clayboard), [three built by OpenAI's Astra](#the-same-test-with-another-ai-astra),
+[six on harder objects](#harder-objects-a-face-a-motorcycle-and-a-t-rex-skull).*
 
 ```
 claude plugin marketplace add clayboard/clayboard
@@ -122,6 +123,60 @@ For this test we handed Astra the instructions ourselves. `/clayboard:make` is a
 Photos: The Cleveland Museum of Art, Open Access (CC0):
 [hen](https://www.clevelandart.org/art/1984.58), [incense burner](https://www.clevelandart.org/art/1926.555),
 [raft cup](https://www.clevelandart.org/art/1977.7).
+
+## Harder objects: a face, a motorcycle and a T. rex skull
+
+The first objects were kind to both sides, so we picked three that are hard to model: the painted bust of Nefertiti, a Brough Superior
+SS100 motorcycle, and the skull of the T. rex called Sue. Each was built with and without Clayboard, first by Claude Opus 5.6 and then by
+Claude Sonnet 5.6, both on medium effort. One try each, 90 minutes at most, nothing repaired, three new blind AI judges per round, one view from
+a photo no builder was given.
+
+| Object | Model | Without | With | The judges |
+|---|---|---|---|---|
+| Nefertiti bust | Opus 5.6 | 5.7 | **7.2** | with Clayboard, clearly (3 of 3) |
+| Motorcycle | Opus 5.6 | 7.0 | 7.0 | a tie (2 of 3 slightly preferred Clayboard) |
+| T. rex skull | Opus 5.6 | **6.0** | 5.8 | without Clayboard, slightly (2 of 3) |
+| Nefertiti bust | Sonnet 5.6 | **6.3** | 5.0 | without Clayboard, clearly (3 of 3) |
+| Motorcycle | Sonnet 5.6 | **6.3** | 5.7 | without Clayboard (3 of 3) |
+| T. rex skull | Sonnet 5.6 | 4.7 | **5.3** | with Clayboard (3 of 3) |
+
+So two wins, one tie and three losses. The same bust was a clear win with one model and a clear loss with the other, which shows how much
+a single try can swing. On these objects we cannot say that Clayboard makes a model look better. The three Opus builds with Clayboard
+also made more rounds of fixes than its own instructions allow.
+
+"Without" does not mean a completely bare Claude. All twelve builders, on both sides, started with the general work notes on our PC, which
+include a few one-line reminders about 3D modeling. We went through what each one did: none of them opened any further modeling notes or
+skills beyond what its side was given. Claude with no notes at all may do worse than the "without" column. The helmet,
+clock and cat builders above had the same notes.
+
+**The prompt, word for word**, here for the motorcycle:
+
+```text
+Build this motorcycle as a 3D model in Blender: a Brough Superior SS100. The photos are in `photos/`, all of the same bike (ignore the stand and the room; stand it upright on its wheels). The wheelbase is 1540 mm.
+
+Make it look as much like the real one as you can. Save it as `out/model.glb`, in metres, Y up, front facing +Z, standing on y = 0 (skull: upper jaw level).
+```
+
+**Opus 5.6**
+
+![Nefertiti bust, Opus 5.6: photo, without, with](docs/compare/hard-opus-bust.jpg)
+
+![Motorcycle, Opus 5.6: photo, without, with](docs/compare/hard-opus-motorcycle.jpg)
+
+![T. rex skull, Opus 5.6: photo, without, with](docs/compare/hard-opus-skull.jpg)
+
+**Sonnet 5.6**
+
+![Nefertiti bust, Sonnet 5.6: photo, without, with](docs/compare/hard-sonnet-bust.jpg)
+
+![Motorcycle, Sonnet 5.6: photo, without, with](docs/compare/hard-sonnet-motorcycle.jpg)
+
+![T. rex skull, Sonnet 5.6: photo, without, with](docs/compare/hard-sonnet-skull.jpg)
+
+Photos, from Wikimedia Commons, cropped and placed beside our models. Bust: Philip Pikart and Magnus Manske, both
+[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), so the two bust pictures are shared under that licence too. Motorcycle: Thesupermat,
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), and the same goes for the two motorcycle pictures. Skull: James St. John,
+[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). None of them, nor the museums or makers, has anything to do with Clayboard.
 
 ## What you need
 
